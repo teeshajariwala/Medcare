@@ -1,0 +1,47 @@
+@startuml
+[*] --> RegistrationRequested
+
+state RegistrationRequested {
+    RegistrationRequested --> RegistrationFormDisplayed
+    RegistrationFormDisplayed --> RegistrationSubmitted
+    RegistrationSubmitted --> ValidatingRegistration
+    ValidatingRegistration --> RegistrationSuccess : Valid
+    ValidatingRegistration --> RegistrationFailed : Invalid
+    RegistrationSuccess --> LoggedOut
+}
+
+LoggedOut --> LoginRequested
+
+state LoginRequested {
+    LoginRequested --> LoginFormDisplayed
+    LoginFormDisplayed --> CredentialsSubmitted
+    CredentialsSubmitted --> ValidatingCredentials
+    ValidatingCredentials --> LoginSuccess : Valid
+    ValidatingCredentials --> LoginFailed : Invalid
+    LoginSuccess --> DashboardDisplayed
+}
+
+state DashboardDisplayed {
+    DashboardDisplayed --> SearchingDoctors : Patient
+    SearchingDoctors --> ViewingDoctorResults
+    ViewingDoctorResults --> SelectingDoctor
+    SelectingDoctor --> ViewingSlots
+    ViewingSlots --> BookingAppointment
+    BookingAppointment --> AppointmentConfirmed
+    AppointmentConfirmed --> DashboardDisplayed
+
+    DashboardDisplayed --> ViewingAppointments : Doctor
+    ViewingAppointments --> AppointmentCompleted
+    AppointmentCompleted --> DashboardDisplayed
+
+    DashboardDisplayed --> SubmittingFeedback : Patient
+    SubmittingFeedback --> FeedbackSubmitted
+    FeedbackSubmitted --> DashboardDisplayed
+
+    DashboardDisplayed --> GeneratingReports : Admin
+    GeneratingReports --> ViewingReports
+    ViewingReports --> DashboardDisplayed
+}
+
+@enduml
+

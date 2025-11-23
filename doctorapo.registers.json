@@ -1,0 +1,52 @@
+[{
+  "_id": {
+    "$oid": "65fa73db6ffe20522ff23bed"
+  },
+  "name": "teesha jariwala",
+  "email": "teesha@gmail.com",
+  "number": "9026347253",
+  "age": 36,
+  "gender": "female",
+  "password": "456",
+  "cfmpassword": "456",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "65fa73f66ffe20522ff23bef"
+  },
+  "name": "aneri donada",
+  "email": "aneri@gamil.com",
+  "number": "8937257465",
+  "age": 30,
+  "gender": "female",
+  "password": "890",
+  "cfmpassword": "890",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "65fa74c96ab461cc66fce06c"
+  },
+  "name": "Himanshi domadiya",
+  "email": "himanshidomadiya@gmail.com",
+  "number": "9081548076",
+  "age": 21,
+  "gender": "female",
+  "password": "123",
+  "cfmpassword": "123",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "65fa7d986ab461cc66fce117"
+  },
+  "name": "patient1",
+  "email": "patient1@gamil.com",
+  "number": "987654321",
+  "age": 12,
+  "gender": "female",
+  "password": "123",
+  "cfmpassword": "123",
+  "__v": 0
+}]

@@ -1,0 +1,66 @@
+[{
+  "_id": {
+    "$oid": "66149851de5360034cca3c6e"
+  },
+  "userName": "hemaxi domadiya",
+  "userEmail": "himanshidomadiya@gmail.com",
+  "userPhone": "9024537721",
+  "preferredDate": {
+    "$date": "2024-04-10T00:00:00.000Z"
+  },
+  "preferredTime": "11:00 AM",
+  "doctorId": {
+    "$oid": "65e6b586c0c922877a4da9a4"
+  },
+  "userId": {
+    "$oid": "65fa74c96ab461cc66fce06c"
+  },
+  "completed": false,
+  "canceled": false,
+  "canceledByUser": false,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "66149862de5360034cca3c72"
+  },
+  "userName": "aneri donad",
+  "userEmail": "aneri@gamil.com",
+  "userPhone": "9081652673",
+  "preferredDate": {
+    "$date": "2024-04-11T00:00:00.000Z"
+  },
+  "preferredTime": "01:00 PM",
+  "doctorId": {
+    "$oid": "65e6b586c0c922877a4da9a4"
+  },
+  "userId": {
+    "$oid": "65fa74c96ab461cc66fce06c"
+  },
+  "completed": false,
+  "canceled": false,
+  "canceledByUser": false,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "66149875de5360034cca3c76"
+  },
+  "userName": "teesha jariwala",
+  "userEmail": "teesha@gmail.com",
+  "userPhone": "9027384764",
+  "preferredDate": {
+    "$date": "2024-04-13T00:00:00.000Z"
+  },
+  "preferredTime": "10:00 AM",
+  "doctorId": {
+    "$oid": "65e6b586c0c922877a4da9a4"
+  },
+  "userId": {
+    "$oid": "65fa74c96ab461cc66fce06c"
+  },
+  "completed": false,
+  "canceled": false,
+  "canceledByUser": false,
+  "__v": 0
+}]

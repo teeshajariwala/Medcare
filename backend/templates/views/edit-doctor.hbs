@@ -1,0 +1,217 @@
+<!-- edit-doctor.hbs -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Doctor</title>
+    <!-- Latest compiled and minified CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Latest compiled JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- for icon -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Add these script and link tags in your HTML file -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.7/handlebars.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-... (integrity value) ..." crossorigin="anonymous" />
+</head>
+<style>
+     .title-edit {
+        background-color: #e3e3e3;
+        padding: 5px;
+    }
+
+    .form-row label {
+        display: block;
+    }
+
+    .form-row label,
+    .form-row input {
+        margin-top: 10px;
+        width: 100%;
+    }
+   .edit-doctor{
+    padding: 10px 35px;
+   }
+   .edit-conetnt{
+    border: 1px solid #e8dcdc;
+    
+   }
+ .edit-btn{
+    margin-top: 10px;
+    background-color: black;
+    color: white;
+    padding: 6px;
+    border-radius: 5px;
+ }
+.success-message {
+        background-color: #4CAF50; /* Green background for success */
+        color: white;
+      
+        text-align: center;
+    }
+
+    .error-message {
+        background-color: #f44336; /* Red background for error */
+        color: white;
+        padding: 10px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    .link-edit{
+            margin-bottom: 18px;
+    margin-top: 55px;
+    }
+    .link-edit a{
+        text-decoration: none;
+        color: black;
+        padding: 8px;
+    }
+    .link-edit .dash{
+        color: #bab9b9;
+    }
+     .link-edit .dash:hover{
+        color: black;
+     }
+</style>
+
+<body>
+
+    <div class="container">
+        <div class="link-edit">
+    <a href="/dashboard" class="dash">Dashboard</a>/<a href="#" class="doc">doctor</a>
+    </div>
+    <div id="success-container"></div>
+       <div class="edit-conetnt">
+            <div class="title-edit">Registered Doctor</div>
+             <div class="edit-doctor ">
+            <form action="/update-doctor/{{ doctor._id }}" method="POST">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-6">
+
+                        <div class="form-row">
+                            <label for="name">Name:</label>
+                            <input type="text" id="name" name="name" value="{{ doctor.name }}" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" value="{{ doctor.email }}" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="phone">Phone:</label>
+                            <input type="text" id="phone" name="phone" value="{{ doctor.phone }}" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="phone">Age:</label>
+                            <input type="text" id="age" name="age" value="{{ doctor.age }}" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="specialization">enter you year of joining:</label>
+                            <input type="number" id="yojoin" name="yojoin" value="{{ doctor.yojoin }}" required>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6">
+
+                        <div class="form-row">
+                            <label for="specialization">enter you year of joining:</label>
+                            <input type="text" id="specialization" name="specialization"
+                                value="{{ doctor.specialization }}" required>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="specialization">Enter qualification degree:</label>
+                            <input type="text" id="qualification" name="qualification"
+                                value="{{ doctor.qualification }}" required>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="specialization">Enter qualification starting year :</label>
+                            <input type="number" id="qualification_starty" name="qualification_starty"
+                                value="{{ doctor.qualification_starty }}" required>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="specialization">Enter qualification ending year :</label>
+                            <input type="number" id="qualification_endy" name="qualification_endy"
+                                value="{{ doctor.qualification_endy }}" required>
+                        </div>
+
+                    </div>
+                </div>
+                <button type="submit" class="edit-btn">Update Doctor</button>
+
+            </form>
+</div>
+        </div>
+    </div>
+</body>
+{{!-- <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Check if the success or error parameter is present in the URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const successParam = urlParams.get('success');
+        const errorParam = urlParams.get('error');
+
+        // If success parameter is present, display the success message
+        if (successParam === 'true') {
+            displayMessage('Doctor updated successfully!', 'success-message');
+        }
+
+        // If error parameter is present, display the error message
+        if (errorParam === 'true') {
+            displayMessage('Failed to update doctor!', 'error-message');
+        }
+    });
+
+    function displayMessage(message, className) {
+        // Create a message element with the specified class
+        const messageElement = document.createElement('div');
+        messageElement.className = className;
+        messageElement.innerHTML = `<span>${message}</span>`;
+
+        // Insert the message into the element with ID "success-container"
+        const successContainer = document.getElementById('success-container');
+        successContainer.appendChild(messageElement);
+    }</script> --}}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Check if the success or error parameter is present in the URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const successParam = urlParams.get('success');
+        const errorParam = urlParams.get('error');
+
+        // If success parameter is present, display the success message
+        if (successParam === 'true') {
+            displayMessage('Doctor updated successfully!', 'alert-success');
+        }
+
+        // If error parameter is present, display the error message
+        if (errorParam === 'true') {
+            displayMessage('Failed to update doctor!', 'alert-danger');
+        }
+    });
+
+    function displayMessage(message, className) {
+        // Create a message element with the specified class
+        const messageElement = document.createElement('div');
+        messageElement.className = `alert ${className}`;
+        messageElement.innerHTML = `<span>${message}</span>`;
+
+        // Insert the message into the element with ID "success-container"
+        const successContainer = document.getElementById('success-container');
+        successContainer.appendChild(messageElement);
+    }
+</script>
+</html>

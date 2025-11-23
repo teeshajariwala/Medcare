@@ -1,0 +1,5 @@
+doctor side appoiment handling 
+1.pendding  ka buuton td me add kardo
+2.when doctor click on pennding button than check if appoiment ki date and cuurent date match ho and use appoiment ke time ke bad se pennding ki jagah done a jaye and done button and appoment disable ho jaye
+3.and  use middleware if need if time cuurnet time se na mila and date cuurent date se match nahi hui to dont change peending button se done buuton me and give error ki appoimnet time ya date is not coming you set on your own
+ 

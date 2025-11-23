@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>doc-dashboard</title>
+    {{> header}}
+</head>
+
+<style>
+    section {
+        font-family: 'Arial', sans-serif;
+        background-color: #e8e8e8;
+        margin-top: 120px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        margin-left: 220px;
+    }
+
+    table {
+        width: 80%;
+        margin-top: 20px;
+        border-collapse: collapse;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+    }
+
+    th,
+    td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: black;
+        color: white;
+    }
+
+    tr:hover {
+        background-color: #f5f5f5;
+    }
+
+
+    label {
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    /* Style the date input */
+    input[type="date"] {
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin-right: 10px;
+        font-size: 14px;
+    }
+
+
+
+    /* Responsive design adjustments */
+    @media screen and (max-width: 600px) {
+        form {
+            width: 90%;
+        }
+
+        input[type="date"],
+        button {
+            width: 100%;
+            margin-right: 0;
+            margin-bottom: 10px;
+        }
+    }
+
+    #customAlert {
+        display: none;
+        background-color: #f8d7da;
+        /* Bootstrap's alert-danger background color */
+        color: #721c24;
+        /* Bootstrap's alert-danger text color */
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 5px;
+        text-align: center;
+        border: 1px solid #f5c6cb;
+        /* Bootstrap's alert-danger border color */
+        position: relative;
+        height: 3.2rem;
+        width: 80%;
+    }
+
+    #closeAlert {
+        cursor: pointer;
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 18px;
+        color: #721c24;
+        /* Bootstrap's alert-danger text color */
+        font-weight: bold;
+    }
+
+    .complete-button {
+        background-color: #e8e8e8;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 10px;
+    }
+
+    .past-appointment {
+        color: red;
+    }
+
+    .completed-icon {
+        color: #45a049;
+    }
+</style>
+
+
+<body>
+
+    {{> docnavbar}}
+
+    <section>
+
+        <div id="customAlert">
+            <span id="closeAlert">&times;</span>
+            <p id="alertMessage"></p>
+        </div>
+        {{#if cancellationMessage}}
+        <div id="cancellationMessage">
+            <p>{{ cancellationMessage }}</p>
+        </div>
+        <script>
+            // Show alert for cancellation message
+            showAlert("{{ cancellationMessage }}");
+        </script>
+        {{/if}}
+
+
+        {{#if doctorAppointments.length}}
+        <table class="appointments-table" id="myBookingTable">
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Action</th>
+                    <th>Status</th>
+                    <th>Notice</th>
+                </tr>
+            </thead>
+            <tbody id="appointmentTableBody">
+                {{#each (sortByDate doctorAppointments)}}
+                <tr>
+                    <td style="text-transform:capitalize;">{{this.userName}}</td>
+                    <td>{{formatDate this.preferredDate}}</td>
+                    <td>{{this.preferredTime}}</td>
+                    <td>
+                        {{#if this.completed}}
+                        <span class="completed-icon" title="Done">✔</span>
+                        {{else if (isToday this.preferredDate)}}
+                            {{#if (isFutureTime this.preferredTime)}}
+                            <button class="complete-button" data-appointment-id="{{this._id}}"
+                                data-appointment-date="{{this.preferredDate}}" {{#if this.canceledByUser}}disabled{{/if}}>Done</button>
+                            {{else}}
+                            <button class="complete-button" data-appointment-id="{{this._id}}"
+                                data-appointment-date="{{this.preferredDate}}" {{#if this.canceledByUser}}disabled{{/if}}>Done</button>
+                            <span class="warning-icon" title="Appointment Time Passed"
+                                style="color:rgb(255 149 15);cursor:pointer;"><i
+                                    class="bi bi-exclamation-triangle-fill"></i></span>
+                            {{/if}}
+                        {{else if (isFutureOrSameDate this.preferredDate)}}
+                        <button class="complete-button" data-appointment-id="{{this._id}}"
+                            data-appointment-date="{{this.preferredDate}}" {{#if this.canceledByUser}}disabled{{/if}}>Done</button>
+                    
+                        {{else}}
+                        <span class="past-appointment" title="Missed Appointment">✘</span>
+                        {{/if}}
+
+                    </td>
+                    <td>
+                        <button class="cancel-button complete-button" data-appointment-id="{{this._id}}"
+                            data-appointment-date="{{this.preferredDate}}" {{#if (isPastDate
+                            this.preferredDate)}}disabled{{/if}} {{#if this.canceledByUser}}disabled{{/if}}>Cancel</button>
+                    </td>
+                    <td>
+                        {{!-- {{#if this.canceledByUser}}
+                        <span class="text-center" style="color: red;">Canceled by Patient</span>
+                        {{else if this.canceled}}
+                        <span class="text-center" style="color: red;">Canceled by you</span>
+                        {{else}}
+                        <span>-</span>
+                        {{/if}} --}}
+                         {{#if (dateHasPassed preferredDate)}}
+                                {{#if completed}}
+                                <span class="text-center" style="color: green;">Done</span>
+                                {{else}}
+                                {{#if canceledByUser}}
+                                <span class="text-center" style="color: red;">Canceled by user</span>
+                                {{else if canceled}}
+                                <span class="text-center" style="color: red;">Canceled by Doctor</span>
+                                {{else}}
+                                <span class="text-center">Missed</span>
+                                {{/if}}
+                                {{/if}}
+                                {{else}}
+                                {{#if canceledByUser}}
+        <span class="text-center" style="color: red;">Canceled by user</span>
+    {{else if canceled}}
+        <span class="text-center" style="color: red;">Canceled by Doctor</span>
+    {{else}}
+        {{#if completed}}
+            <span class="text-center" style="color: green;">Done</span>
+        {{else}}
+            <span class="text-center">Pending</span>
+        {{/if}}
+    {{/if}}
+                                {{/if}}
+                    </td>
+                </tr>
+                {{/each}}
+
+            </tbody>
+
+
+        </table>
+        {{else}}
+        <p>No appointments available.</p>
+        {{/if}}
+
+    </section>
+</body>
+
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        // Fetch the appointments data for the logged-in doctor
+        fetch('/api/doctor-appointments')
+            .then(response => response.json())
+            .then(appointments => {
+                // Update the My Bookings table with the sorted data
+                updateMyBooking(appointments);
+            })
+            .catch(error => {
+                console.error('Error fetching doctor appointments:', error);
+            });
+
+        const completeButtons = document.querySelectorAll('.complete-button');
+
+        completeButtons.forEach(button => {
+            const appointmentId = button.getAttribute('data-appointment-id');
+            const isCompleted = localStorage.getItem(`completed-${appointmentId}`) === 'true';
+
+            if (isCompleted) {
+                button.disabled = true;
+                button.innerHTML = '<span class="completed-icon">✔</span>';
+                button.closest('tr').classList.remove('completed-appointment');
+            } else {
+                button.addEventListener('click', async () => {
+                    const appointmentDate = new Date(button.getAttribute('data-appointment-date'));
+                    const currentDate = new Date();
+
+                    // Check if the current date is greater than or equal to the appointment date
+                    if (currentDate >= appointmentDate) {
+                        // Ask for confirmation
+                        const confirmed = confirm('Are you sure you want to mark this appointment as completed?');
+
+                        if (confirmed) {
+                            try {
+                                console.log('Marking appointment as completed:', appointmentId);
+                                // Send a POST request to mark the appointment as completed
+                                await fetch('/markCompleted', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({ appointmentId }),
+                                });
+
+                                // Disable the button and change its appearance to a green tick
+                                button.disabled = true;
+                                button.innerHTML = '<span class="completed-icon">✔</span>';
+                                console.log('Appointment marked as completed successfully.');
+                                // Optionally, remove the blur effect on the completed appointment row
+                                button.closest('tr').classList.remove('completed-appointment');
+
+                                // Store the completed state in localStorage
+                                localStorage.setItem(`completed-${appointmentId}`, 'true');
+                            } catch (error) {
+                                console.error('Error marking appointment as completed:', error);
+                                // Show error message
+                                showAlert('An error occurred while completing the appointment.');
+                            }
+                        }
+                    } else {
+                        // If the appointment date hasn't passed, show an alert
+                        showAlert('Error: Cannot complete appointment before the scheduled time.');
+                    }
+                });
+            }
+
+        });
+
+
+        const cancelButtons = document.querySelectorAll('.cancel-button');
+
+        // Cancel button event listener
+        cancelButtons.forEach(cancelButton => {
+            const appointmentId = cancelButton.getAttribute('data-appointment-id');
+            const doneButton = document.querySelector(`.complete-button[data-appointment-id="${appointmentId}"]`);
+
+            // Check if the appointment is in the list of canceled appointments in local storage
+            if (localStorage.getItem(`canceled-${appointmentId}`) === 'true') {
+                cancelButton.disabled = true;
+                cancelButton.innerHTML = '<span class="canceled-icon">Canceled</span>';
+                doneButton.disabled = true; // Disable the corresponding Done button
+            } else {
+                cancelButton.addEventListener('click', async () => {
+                    console.log('Button clicked. Appointment ID:', appointmentId);
+
+                    // Display confirmation dialog
+                    const confirmed = confirm('Are you sure you want to cancel this appointment?');
+
+                    if (confirmed) {
+                        try {
+                            // Send a POST request to mark the appointment as canceled
+                            await fetch('/cancelAppointment', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({ appointmentId }),
+                            });
+
+                            // Disable the button and update its appearance
+                            cancelButton.disabled = true;
+                            cancelButton.innerHTML = '<span class="canceled-icon">Canceled</span>';
+                            doneButton.disabled = true; // Disable the corresponding Done button
+
+                            // Store the canceled state in local storage
+                            localStorage.setItem(`canceled-${appointmentId}`, 'true');
+
+                            console.log('Appointment canceled successfully.');
+                            // Optionally, add a message or update the UI to indicate successful cancellation
+                            showAlert('Appointment canceled successfully.');
+                        } catch (error) {
+                            console.error('Error canceling appointment:', error);
+                            // Show error message
+                            showAlert('An error occurred while canceling the appointment.');
+                        }
+                    } else {
+                        console.log('Cancellation canceled by user.');
+                    }
+                });
+            }
+        });
+
+        function updateMyBooking(appointments) {
+            // Get the My Bookings table element
+            const myBookingTable = document.getElementById('myBookingTable');
+
+            // Remove existing rows
+            while (myBookingTable.rows.length > 1) {
+                myBookingTable.deleteRow(1);
+            }
+
+            // Populate the table with the fetched appointments
+            appointments.forEach(appointment => {
+                const row = myBookingTable.insertRow(-1);
+                const cell1 = row.insertCell(0);
+                const cell2 = row.insertCell(1);
+                const cell3 = row.insertCell(2);
+
+                cell1.textContent = `${appointment.userId.firstname} ${appointment.userId.lastname}`;
+                cell2.textContent = formatDate(appointment.preferredDate);
+                cell3.textContent = appointment.preferredTime;
+            });
+        }
+
+        function showAlert(message) {
+            const customAlert = document.getElementById('customAlert');
+            const closeAlert = document.getElementById('closeAlert');
+            const alertMessage = document.getElementById('alertMessage');
+
+            // Set the alert message
+            alertMessage.textContent = message;
+
+            // Show the alert
+            customAlert.style.display = 'block';
+
+            // Add an event listener to the close button
+            closeAlert.addEventListener('click', function () {
+                hideAlert();
+            });
+        }
+
+        function hideAlert() {
+            const customAlert = document.getElementById('customAlert');
+            customAlert.style.display = 'none';
+        }
+    });
+
+
+</script>
+{{!-- <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        // Fetch the appointments data for the logged-in doctor
+        fetch('/api/doctor-appointments')
+            .then(response => response.json())
+            .then(appointments => {
+                // Update the My Bookings table with the sorted data
+                updateMyBooking(appointments);
+            })
+            .catch(error => {
+                console.error('Error fetching doctor appointments:', error);
+            });
+
+        const completeButtons = document.querySelectorAll('.complete-button');
+
+        completeButtons.forEach(button => {
+            const appointmentId = button.getAttribute('data-appointment-id');
+            const isCompleted = localStorage.getItem(`completed-${appointmentId}`) === 'true';
+
+            if (isCompleted) {
+                button.disabled = true;
+                button.innerHTML = '<span class="completed-icon">✔</span>';
+                button.closest('tr').classList.remove('completed-appointment');
+            } else {
+                button.addEventListener('click', async () => {
+                    const appointmentDate = new Date(button.getAttribute('data-appointment-date'));
+                    const currentDate = new Date();
+
+                    // Check if the current date is greater than or equal to the appointment date
+                    if (currentDate >= appointmentDate) {
+                        // Ask for confirmation
+                        const confirmed = confirm('Are you sure you want to mark this appointment as completed?');
+
+                        if (confirmed) {
+                            try {
+                                console.log('Marking appointment as completed:', appointmentId);
+                                // Send a POST request to mark the appointment as completed
+                                await fetch('/markCompleted', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({ appointmentId }),
+                                });
+
+                                // Disable the button and change its appearance to a green tick
+                                button.disabled = true;
+                                button.innerHTML = '<span class="completed-icon">✔</span>';
+                                console.log('Appointment marked as completed successfully.');
+                                // Optionally, remove the blur effect on the completed appointment row
+                                button.closest('tr').classList.remove('completed-appointment');
+
+                                // Store the completed state in localStorage
+                                localStorage.setItem(`completed-${appointmentId}`, 'true');
+                            } catch (error) {
+                                console.error('Error marking appointment as completed:', error);
+                                // Show error message
+                                showAlert('An error occurred while completing the appointment.');
+                            }
+                        }
+                    } else {
+                        // If the appointment date hasn't passed, show an alert
+                        showAlert('Error: Cannot complete appointment before the scheduled time.');
+                    }
+                });
+            }
+
+        });
+
+
+        const cancelButtons = document.querySelectorAll('.cancel-button');
+
+        // Cancel button event listener
+        cancelButtons.forEach(cancelButton => {
+            const appointmentId = cancelButton.getAttribute('data-appointment-id');
+            const doneButton = document.querySelector(`.complete-button[data-appointment-id="${appointmentId}"]`);
+
+            cancelButton.disabled = true; // Initially disable cancel button
+
+            // Check if the appointment is canceled by the user
+            const canceledByUser = cancelButton.closest('tr').querySelector('td:nth-child(6) span').textContent.trim() === 'canled by user';
+            
+            if (canceledByUser) {
+                doneButton.disabled = true; // Disable the corresponding Done button
+            } else {
+                cancelButton.disabled = false; // Enable cancel button if not canceled by user
+            }
+
+            if (localStorage.getItem(`canceled-${appointmentId}`) === 'true') {
+                cancelButton.disabled = true;
+                cancelButton.innerHTML = '<span class="canceled-icon">Canceled</span>';
+                doneButton.disabled = true; // Disable the corresponding Done button
+            } else {
+                cancelButton.addEventListener('click', async () => {
+                    console.log('Button clicked. Appointment ID:', appointmentId);
+
+                    // Display confirmation dialog
+                    const confirmed = confirm('Are you sure you want to cancel this appointment?');
+
+                    if (confirmed) {
+                        try {
+                            // Send a POST request to mark the appointment as canceled
+                            await fetch('/cancelAppointment', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({ appointmentId }),
+                            });
+
+                            // Disable the button and update its appearance
+                            cancelButton.disabled = true;
+                            cancelButton.innerHTML = '<span class="canceled-icon">Canceled</span>';
+                            doneButton.disabled = true; // Disable the corresponding Done button
+
+                            // Store the canceled state in local storage
+                            localStorage.setItem(`canceled-${appointmentId}`, 'true');
+
+                            console.log('Appointment canceled successfully.');
+                            // Optionally, add a message or update the UI to indicate successful cancellation
+                            showAlert('Appointment canceled successfully.');
+                        } catch (error) {
+                            console.error('Error canceling appointment:', error);
+                            // Show error message
+                            showAlert('An error occurred while canceling the appointment.');
+                        }
+                    } else {
+                        console.log('Cancellation canceled by user.');
+                    }
+                });
+            }
+        });
+
+        function updateMyBooking(appointments) {
+            // Get the My Bookings table element
+            const myBookingTable = document.getElementById('myBookingTable');
+
+            // Remove existing rows
+            while (myBookingTable.rows.length > 1) {
+                myBookingTable.deleteRow(1);
+            }
+
+            // Populate the table with the fetched appointments
+            appointments.forEach(appointment => {
+                const row = myBookingTable.insertRow(-1);
+                const cell1 = row.insertCell(0);
+                const cell2 = row.insertCell(1);
+                const cell3 = row.insertCell(2);
+
+                cell1.textContent = `${appointment.userId.firstname} ${appointment.userId.lastname}`;
+                cell2.textContent = formatDate(appointment.preferredDate);
+                cell3.textContent = appointment.preferredTime;
+            });
+        }
+
+        function showAlert(message) {
+            const customAlert = document.getElementById('customAlert');
+            const closeAlert = document.getElementById('closeAlert');
+            const alertMessage = document.getElementById('alertMessage');
+
+            // Set the alert message
+            alertMessage.textContent = message;
+
+            // Show the alert
+            customAlert.style.display = 'block';
+
+            // Add an event listener to the close button
+            closeAlert.addEventListener('click', function () {
+                hideAlert();
+            });
+        }
+
+        function hideAlert() {
+            const customAlert = document.getElementById('customAlert');
+            customAlert.style.display = 'none';
+        }
+    });
+
+</script> --}}
+
+</html>

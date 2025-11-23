@@ -1,0 +1,179 @@
+<!-- forgot-password.hbs -->
+{{> header}}
+<style>
+   body {
+    background-color: #f5f8fa;
+    /* Set a background color for the body */
+    margin: 0;
+    /* Remove default body margin */
+  }
+
+  .sec-lg {
+    padding: 50px 0;
+    /* Add padding to create space between navbar and section */
+  }
+
+  .login-container {
+    display: flex;
+    justify-content: center;
+  }
+
+  .login-form {
+    margin: 20px;
+    /* Add margin to separate the form from its container */
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+  }
+
+
+
+  .login-form h2 {
+    margin-bottom: 20px;
+  }
+
+
+  .input-group {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+
+  .input-group i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #6e6e6e;
+    z-index: 1;
+    /* Add a higher z-index to place icons above input fields */
+  }
+
+  .input-field {
+    width: calc(100% - 3px);
+    /* Adjusted width to accommodate the icon */
+    padding: 10px 10px 10px 37px;
+    /* Adjusted padding for proper spacing */
+    border: none;
+    border-bottom: 2px solid #6e6e6e;
+    outline: none;
+    font-size: 16px;
+    border-radius: 0;
+  }
+
+
+  .login-btn {
+    background-color: #B4D4FF;
+    color: #101511;
+    padding: 14px 38px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  /* .login-btn:hover {
+    background-color: #eafa72;
+    color:#101511;
+  } */
+
+
+  .login-form a {
+    text-decoration: none;
+    color: #6e6e6e;
+    margin-right: 10px;
+  }
+
+
+  .close-button {
+    position: relative;
+    top: -18rem;
+    right: -13rem;
+    cursor: pointer;
+    font-size: 14px;
+    color: white;
+    background-color: black;
+    border-radius: 10px;
+    padding: 1px 6px;
+  }
+
+  .close-button:hover {
+    background-color: #eafa72;
+    color: #101511;
+    border: none
+  }
+
+  .forgot-signup-links {
+    margin-top: 9px;
+    align-items: center;
+    /* Vertically align the links with the button */
+  }
+
+  .forgot-signup-links a {
+    text-decoration: none;
+    color: #6e6e6e;
+    margin-right: 10px;
+    font-size: 1rem;
+  }
+
+  .forgot-signup-links a:hover {
+    text-decoration: underline !important;
+    color: #101511;
+  }
+
+  .sec-lg {
+    background-color: #f5f8fa;
+  }
+</style>
+
+<body>
+  <section class="sec-lg">
+    <div class="login-container">
+      <div class="login-form">
+        <h2 style="margin-bottom:2rem;">Forgot Password</h2>
+
+        {{#if errorMessage}}
+        <div class="alert alert-danger" role="alert">
+          {{errorMessage}}
+        </div>
+        {{/if}}
+
+        {{#if successMessage}}
+        <div class="alert alert-success" role="alert">
+          {{successMessage}}
+        </div>
+        {{/if}}
+
+        <!-- forgot password form -->
+        <form class="forgot-password-form" action="/docpass" method="POST">
+          <div class="input-group">
+            <i class="bi bi-envelope-fill"></i>
+            <input type="email" name="email" placeholder="Enter your email" class="input-field">
+          </div>
+          <div class="input-group">
+            <i class="bi bi-lock-fill"></i>
+            <input type="password" name="password" placeholder="Enter new your password" class="input-field">
+          </div>
+
+          <div class="input-group">
+            <i class="bi bi-lock-fill"></i>
+            <input type="password" name="cpassword" placeholder="Confirm your password" class="input-field">
+          </div>
+
+          <div class="login-singup">
+            <button type="submit" class="login-btn">Reset Password</button>
+            <div class="forgot-signup-links">
+              <a href="/doc-login">Back to Login</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <!-- Your existing footer code -->
+</body>

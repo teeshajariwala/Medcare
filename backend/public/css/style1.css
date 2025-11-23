@@ -1,0 +1,712 @@
+/* .navc{
+
+    padding-left: 50px;
+}
+ li a{
+    color: black;
+}
+.nav-img{
+    box-sizing: border-box;
+}
+.navbar{
+    background-color: white;
+} */
+
+
+
+/* navbar */
+.navbar-fixed-top {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.sec-1-bg {
+  background-color: #f5f8fa;
+}
+
+.nav-div {
+  /* background-color: #B4D4FF; */
+  border: 1px solid white;
+  border-radius: 30px;
+  padding: 12px 18px;
+  /* Increased padding to make the navbar a bit larger */
+  margin-top: 20px;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+  /* Added box shadow for a subtle effect */
+}
+
+.nav-form {
+  margin-left: auto;
+}
+
+.navbar-brand {
+  margin-right: auto;
+}
+
+
+.nav-item {
+  padding-left: 50px;
+}
+
+.navbar-toggler {
+  margin-left: auto;
+}
+
+.div-bg {
+  padding: 0px;
+  margin: 0px;
+  /* background-color: #B4D4FF; */
+}
+
+.search-icon svg,
+.cart-icon svg,
+.person-icon svg {
+  width: 1.4rem;
+  height: 1.1rem;
+}
+
+/* Center the icons vertically within the navigation bar */
+.nav-icon-link {
+  display: flex;
+  align-items: end;
+  color: #101511;
+  margin-right: 10px;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-nav {
+    text-align: center;
+  }
+
+  .nav-form {
+    margin-left: auto;
+    margin-right: 0;
+  }
+}
+
+.nav-item.active a {
+  color: #101511;
+  /* Dark color */
+  border-bottom: 2px solid #101511;
+  /* Underline */
+  font-weight: bold;
+  /* Make the link slightly bolder */
+}
+
+.nav-item a:hover {
+  color: #101511;
+  /* Dark color */
+  border-bottom: 2px solid #101511;
+  /* Underline */
+  font-weight: bold;
+  /* Make the link slightly bolder */
+}
+
+.mbr-fullscreen {
+  padding-top: 0;
+
+}
+
+.nav-item a {
+  color: #101511;
+  font-weight: bold;
+}
+
+/* Add this CSS to adjust the size of the profile picture */
+.profile-picture {
+  width: 30px;
+  /* Set the desired width */
+  height: 30px;
+  /* Set the desired height */
+  border-radius: 50%;
+  /* Make it circular */
+  object-fit: cover;
+  /* Maintain aspect ratio and cover the container */
+}
+
+/* Add this CSS for login and signup links */
+.nav-form {
+  display: flex;
+  align-items: center;
+}
+
+.nav-icon-link {
+  color: #101511;
+  margin-right: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.nav-icon-link:hover {
+  color: #101511;
+  /* Dark color */
+}
+
+/* Add more styling based on your layout */
+.nav-form a {
+  margin-right: 10px;
+}
+
+/* Adjust the spacing and color as needed */
+.nav-form a:last-child {
+  margin-right: 23px;
+  color: #101511;
+  /* Red color for logout */
+}
+
+/* .nav-form a:last-child:hover {
+  color: #c0392b; 
+} */
+
+.nav-form a {
+  display: block;
+  margin-bottom: 5px;
+}
+
+
+
+
+
+/*home page */
+
+.mbr-fullscreen {
+  display: flex;
+
+  align-items: center;
+  min-height: 100vh;
+  /* padding-top: 70PX; */
+  padding-bottom: 3rem;
+}
+
+.sec-2-bg {
+  background-color: #f5f8fa;
+  ;
+}
+
+.sec-2-bg .title-wrapper {
+  padding: 50px 80px 0 0;
+}
+
+.sec-2-bg .title-wrapper .mbr-section-title {
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.sec-2-bg .mbr-section-title {
+  color: #101511;
+}
+
+.display-1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.3rem;
+  line-height: 76px;
+}
+
+.sec-2-bg .title-wrapper .mbr-section-btn {
+  position: relative;
+}
+
+/* .sec-2-bg .title-wrapper .mbr-section-btn::before {
+    content: '';
+    position: absolute;
+    left: 3rem;
+    top: -3rem;
+    border-radius: 100%;
+    width: 200px;
+    height: 200px;
+    filter: blur(25px) blur(25px);
+    background-color: #eafa72;
+  } */
+.sec-2-bg .title-wrapper .mbr-section-btn .btn {
+  position: relative;
+  z-index: 1;
+  min-height: 77px;
+  min-width: 280px;
+  background-color: #B4D4FF;
+}
+.sec-2-bg .title-wrapper .mbr-section-btn .btn:hover{
+  background-color: #101511;
+  color: white;
+}
+.btn {
+
+  border-radius: 100px;
+}
+
+.btn {
+  font-weight: 600;
+  border-width: 1px;
+  font-style: normal;
+  margin: 0.6rem 0.6rem;
+  white-space: normal;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  word-break: break-word;
+}
+
+.sec-2-bg .btn:hover {
+  background-color: #E8DFCA;
+  color: #101511;
+  border: none;
+}
+
+.display-4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  text-align: center;
+
+}
+
+.sec-2-bg .image-wrapper {
+  position: relative;
+}
+
+.sec-2-bg .image-wrapper::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  border-radius: 100%;
+  width: 400px;
+  height: 400px;
+  filter: blur(35px) blur(35px);
+  background-color: #eafa72;
+}
+
+.sec-2-bg .image-wrapper img {
+  border-radius: 10px;
+  box-shadow: 6px 6px 20px #6e716f;
+}
+
+.sec-2-bg .image-wrapper .image_1 {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  z-index: 2;
+  position: relative;
+}
+
+.sec-2-bg .image-wrapper .image_2 {
+  display: block;
+  max-width: 390px;
+  height: 250px;
+  object-fit: cover;
+  margin: -2rem 2rem 0 auto;
+  z-index: 2;
+  position: relative;
+}
+
+.sec-2-bg .image-wrapper .image_3 {
+  position: absolute;
+  left: -5rem;
+  bottom: 5rem;
+  width: 310px;
+  height: 200px;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* service */
+.sec-3-bg {
+  background-color: #f5f8fa;
+  padding-top: 100px;
+  padding-bottom: 40px;
+}
+
+.main-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.main_title h2 {
+  font-weight: 300;
+  letter-spacing: -1px;
+  font-size: 36px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.main_title p {
+  font-weight: 300;
+  font-size: 20px;
+  color: #777;
+  padding: 0 10%;
+  margin: 10px;
+}
+
+.title_des {
+  margin: 10px 80px;
+}
+
+.box_feat#icon_1 {
+  background: #fff url("https://www.ansonika.com/findoctor/img/icon-home-1.svg") no-repeat center 45px;
+}
+
+.box_feat {
+  background-color: #fff;
+  padding: 165px 45px 20px 45px;
+  text-align: center;
+  position: relative;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  border-radius: 5px;
+  -webkit-box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.1);
+  -moz-box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+}
+
+.ser-title a {
+  text-decoration: none;
+  color: black;
+}
+
+.ser-title a:hover {
+  color: #6e716f;
+}
+
+/* .box_feat span {
+    position: absolute;
+    top: 50%;
+    right: -48px;
+    margin: -42px 0 0 0;
+    width: 70px;
+    height: 70px;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    border-radius: 50%;
+    border: 2px solid #ededed;
+    background: #fff url('Images/errow.svg') no-repeat center center;
+    display: block;
+    z-index: 9;
+} */
+.box_feat#icon_2 {
+  background: #fff url('https://www.ansonika.com/findoctor/img/icon-home-2.svg') no-repeat center 45px;
+}
+
+.box_feat#icon_3 {
+  background: #fff url('https://www.ansonika.com/findoctor/img/icon-home-3.svg') no-repeat center 45px;
+}
+
+/* about us */
+.sec-4-bg {
+  padding-top: 20px;
+  padding-bottom: 6rem;
+  background: #f5f8fa;
+
+}
+
+.sec-4-bg .about-img {
+  border-radius: 20px;
+  box-shadow: 6px 6px 20px #6e716f;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+.display-8 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  line-height: 61px;
+}
+
+.section-4-title {
+  margin-bottom: 115px;
+  color: #101511;
+  text-align: center;
+}
+
+.read-more {
+  background-color: #B4D4FF;
+}
+
+.read-more:hover{
+  background-color: #101511;
+  color:white ;
+  border: none;
+}
+
+
+/* Footer styles */
+.footer {
+  background-color: #B4D4FF;
+  color: #101511;
+  padding: 40px 0;
+  /* margin-top: 30px; */
+}
+
+.footer h5 {
+  color: #101511;
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer ul li {
+  margin-bottom: 10px;
+}
+
+.footer ul li a {
+  color: #101511;
+  text-decoration: none;
+}
+
+
+
+
+.footer .list-inline-item a {
+  color: #101511;
+  font-size: 24px;
+  margin-right: 15px;
+}
+
+.footer-size {
+  padding-top: 27px
+}
+
+
+
+/* scroll top */
+.scroll-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  color: #fff;
+  background-color: #101511;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 40px;
+  font-size: 20px;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 9999;
+}
+
+
+
+.sec-5-bg {
+ 
+  padding-bottom: 5rem;
+  background-color: #f5f8fa;
+}
+
+.sec-5-bg .mbr-section-title {
+  margin-bottom: 30px;
+  color: #101511;
+  text-align: center;
+}
+
+.display-2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  line-height: 61px;
+}
+
+.sec-5-bg .embla__viewport {
+  overflow: hidden;
+  width: 100%;
+  padding-top: 2rem;
+
+}
+
+
+.sec-5-bg .embla__container {
+  display: flex;
+  overflow-x: auto;
+  /* Set overflow to auto to hide the scrollbar */
+  -webkit-overflow-scrolling: touch;
+  /* Enable smooth scrolling on iOS devices */
+  scroll-snap-type: x mandatory;
+}
+
+.sec-5-bg .embla__slide {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  min-width: 520px;
+  max-width: 520px;
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  /* To prevent flex items from shrinking */
+  cursor: grab;
+  /* Set cursor to grab on slide */
+}
+
+.sec-5-bg .embla__slide:active {
+  cursor: grabbing;
+  /* Set cursor to grabbing when dragging the slide */
+}
+
+/* Hide scrollbar while dragging */
+.sec-5-bg .embla__container::-webkit-scrollbar {
+  display: none;
+}
+
+
+
+element.style {
+  margin-left: 1rem;
+  margin-right: 1rem;
+  left: 0%;
+}
+
+.item {
+  position: relative;
+}
+
+.sec-5-bg .embla__slide .card-wrap {
+  padding: 0 64px 64px 64px;
+  background-color: #f2f2f2;
+  border-radius: 40px;
+}
+
+.sec-5-bg .embla__slide .card-wrap .item-wrapper {
+  overflow: visible;
+}
+
+.sec-5-bg .image-wrap {
+  position: relative;
+}
+
+.sec-5-bg .image-wrap img {
+  border-radius: 20px;
+  box-shadow: 6px 6px 20px #6e716f;
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+
+.content-wrap {
+
+  padding: 16px;
+  background-color: #f0f0f0;
+  /* border: 1px solid #ccc; */
+}
+
+.sec-5-bg .mbr-card-title {
+  margin: 30px 0px
+}
+
+.sec-5-bg .shop-title {
+  display: inline-block;
+  color:#101511;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 20px;
+  background-color: #B4D4FF;
+  /* transition: background-color 0.3s, color 0.3s; */
+  border-radius: 100px;
+
+}
+
+.sec-5-bg .shop-title:hover {
+  background-color: #101511;
+  color: white;
+  text-decoration: none;
+}
+
+.display-7 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+
+/* Adjust for smaller screens */
+@media (max-width: 768px) {
+
+  .sec-5-bg .embla__slide,
+  .sec-5-bg .embla__container {
+    min-width: 100%;
+    /* Adjust as needed */
+    max-width: 100%;
+    /* Adjust as needed */
+  }
+
+
+
+  /* Adjust padding or margins for smaller screens */
+  .content-wrap {
+    padding: 10px;
+  }
+}
+
+/* customer qu and ans */
+.sec-6-bg {
+  background-color: #f5f8fa;
+}
+
+.ques-container {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 10px;
+
+
+}
+.question{
+  margin-top: 50px;
+}
+
+.quinfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+}
+
+.ques-container .qu1 {
+  margin-right: 10px;
+}
+
+.btn-plus {
+  cursor: pointer;
+  border-radius: 0;
+  border: 2px solid #B4D4FF;;
+  font-size: 14px; /* Adjust the font size to make the button smaller */
+ 
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px; 
+  height: 20px;
+  background-color: #B4D4FF;
+}
+
+.btn-plus:hover {
+  background-color:#101511;
+  border: none;
+  color: white;
+}
+
+.additional-content {
+  display: none;
+  margin-top: 10px;
+}
+
+.img-con {
+  padding: 30px;
+}
+
+.img-con img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 6px 6px 20px #6e716f;
+}
+
+
+
+.qu1{
+  font-weight: bold;
+}

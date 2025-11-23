@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>service</title>
+     {{> header}}
+</head>
+<style>
+  /* services */
+section{
+  background-color: #f5f8fa;
+}
+.services .box-container {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(23rem, 1fr));
+  padding-bottom: 66px;
+}
+
+.services .box-container .box {
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0.5rem 0.5rem 0 #e3e3e3;
+  
+  padding: 1.5rem;
+  {{!-- border: 0.2rem solid #B4D4FF; --}}
+}
+
+.services .box-container .box i {
+  color:#007bff;
+  font-size: 2rem;
+}
+
+.services .box-container .box h3 {
+  color: #444;
+  /* font-size: 2.5rem; */
+  padding: 1rem 0;
+}
+
+.services .box-container .box p {
+  color: #666;
+  /* font-size: 1.4rem; */
+  line-height: 2;
+}
+
+.service .text_para {
+  /* font-size: 1.5rem; */
+  color:#666;
+  line-height: 1.8;
+  padding: 1rem 25.2rem;
+}
+
+.service .head {
+  text-align: center;
+  padding-bottom: 2rem;
+  text-transform: uppercase;
+  color: #444;
+  /* font-size: 3.5rem; */
+  letter-spacing: 0.4rem;
+}
+
+.scontainer .box-container {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(23rem, 1fr));
+}
+
+.scontainer .box-container .box {
+  background: #fff;
+  border-radius: 0.5rem;
+  /* box-shadow: var(--box-shadow); */
+  /* border: var(--border); */
+  padding: 2.5rem;
+}
+
+.scontainer .box-container .box h3 {
+  color: var(--black);
+  /* font-size: 2.5rem; */
+  padding: 1rem 0;
+}
+
+.scontainer .box-container .box p {
+  color: var(--light-color);
+  /* font-size: 1.4rem; */
+  line-height: 2;
+}
+
+.arr1 {
+  /* font-size: 2.8rem; */
+  /* margin-top: 4rem; */
+  /* margin-left: 12rem; */
+  color: var(--light-color);
+}
+
+.arr1:hover {
+  color: #7a7a7aab;
+}
+
+</style>
+<body>
+ {{> navbar}}
+
+<section class="services" id="services">
+  <div class="container">
+    <h1 style="text-align:center;text-transfrom:uppercase;" class="py-4">Our <span class="py-4">Services</span></h1>
+    <div class="box-container">
+      <div class="box">
+        <i class="bi bi-hospital"></i>
+        <h3>Free Checkups</h3>
+        <p>Experience the assurance of your well-being with our complimentary checkup services. Our
+          commitment to your health goes beyond traditional care – we believe in proactive prevention. Our free checkups
+          provide an opportunity for everyone to prioritize their health without any financial burden.</p>
+        {{!-- <a href="" class="btn1">
+          <span>
+            <i class="bi bi-arrow-right-circle" id="arrow"></i>
+          </span>
+        </a> --}}
+      </div>
+      <div class="box">
+        <i class="fa fa-ambulance"></i>
+        <h3>24/7 Ambulance</h3>
+        <p>Our hospital is committed to providing unparalleled healthcare services with our 24/7 availability. Our
+          dedicated team of medical professionals and staff ensures round-the-clock accessibility, offering continuous
+          support and care to meet the diverse needs of our patients.</p>
+        {{!-- <a href="" class="btn1">
+          <span>
+            <i class="bi bi-arrow-right-circle" id="arrow"></i>
+          </span>
+        </a> --}}
+      </div>
+      <div class="box">
+        <i class="fa fa-user-md">
+        </i>
+        <h3>Expert Doctors</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aspernatur libero nam architecto quos modi
+          ad, itaque vel dolores mollitia dolor non, iste.</p>
+        {{!-- <a href="" class="btn1">
+          <span>
+            <i class="bi bi-arrow-right-circle" id="arrow"></i>
+          </span>
+        </a> --}}
+      </div>
+      <div class="box">
+        <i class="bi bi-capsule-pill"></i>
+        </i>
+        <h3>Medicines</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aspernatur libero nam architecto quos modi
+          ad, itaque vel dolores mollitia dolor non, iste.</p>
+        {{!-- <a href="" class="btn1">
+          <span>
+            <i class="bi bi-arrow-right-circle" id="arrow"></i>
+          </span>
+        </a> --}}
+      </div>
+      <div class="box">
+        <i class="fa fa-procedures">
+        </i>
+        <h3>Bed Facility</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aspernatur libero nam architecto quos modi
+          ad, itaque vel dolores mollitia dolor non, iste.</p>
+        {{!-- <a href="" class="btn1">
+          <span>
+            <i class="bi bi-arrow-right-circle" id="arrow"></i>
+          </span>
+        </a> --}}
+      </div>
+      <div class="box">
+        <i class="fa fa-heartbeat">
+        </i>
+        <h3>Total Care</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aspernatur libero nam architecto quos modi
+          ad, itaque vel dolores mollitia dolor non, iste.</p>
+        {{!-- <a href="" class="btn1">
+          <span>
+            <i class="bi bi-arrow-right-circle" id="arrow"></i>
+          </span>
+        </a> --}}
+      </div>
+    </div>
+    </div>
+  </section>
+{{> footer}}
+
+</body>
+
+
+</html> 

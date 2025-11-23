@@ -1,0 +1,103 @@
+// Add this route for handling feedback submission
+app.get('/submitFeedback/:doctorId', isAuthenticated, async (req, res) => {
+  try {
+    const doctorId = req.params.doctorId;
+      // Render the feedback submission form
+      res.render('submitFeedback', { doctorId });
+  } catch (error) {
+      console.error(error);
+      res.status(500).send('Internal Server Error');
+  }
+});
+
+// Route to handle feedback submission
+// app.post('/submitFeedback', isAuthenticated, async (req, res) => {
+
+//   try {
+//     const doctorId = req.params.id;
+//     const userId = req.session.user._id;
+//     const feedbackText = req.body.feedbackText;
+
+//     // Create a new Feedback instance
+//     const feedback = new Feedback({
+//         doctorId,
+//         userId,
+//         feedbackText,
+//     });
+
+//     // Save the feedback data to the database
+//     await feedback.save();
+
+//     // Redirect back to the doctor details page with the feedback
+//     res.redirect(`/doctor/${doctorId}`);
+//   } catch (error) {
+//     console.error(error);
+//     res.status(500).send('Internal Server Error');
+//   }
+// });
+
+app.post('/submitFeedback', isAuthenticated, async (req, res) => {
+  try {
+    const userId = req.session.user._id;
+    const { doctorId, feedbackText } = req.body;
+
+    // Create a new Feedback instance
+    const feedback = new Feedback({
+      userId,
+      doctorId,
+      feedbackText,
+    });
+
+    // Save the feedback data to the database
+    await feedback.save();
+
+    res.redirect(`/doctor/${doctorId}`);
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Internal Server Error');
+  }
+});
+
+
+
+
+// Define a route to handle doctor details
+app.get('/doctor/:id', async (req, res) => {
+  try {
+      const doctorId = req.params.id;
+      const doctor = await doc.findById(doctorId);
+
+      
+      if (!doctor) {
+          // Handle case where doctor is not found
+          return res.status(404).send("Doctor not found");
+      }
+      const feedbacks = await Feedback.find({ doctorId: doctorId }).populate('userId');
+
+      res.render('doctor-details', { doctor, feedbacks });
+      // res.render('doctor-details', { doctor });
+  } catch (error) {
+    console.error(error);
+      res.status(500).send("Internal Server Error");
+  }
+});
+
+
+
+
+<!-- submitFeedback.hbs -->
+
+<h2>Submit Feedback</h2>
+<form action="/submitFeedback" method="post">
+  <input type="hidden" name="doctorId" value="{{doctor._id}}">
+  <input type="hidden" name="userId" value="{{user._id}}">
+  <textarea name="feedbackText" placeholder="Enter your feedback"></textarea>
+  <button type="submit">Submit Feedback</button>
+</form>
+
+
+
+    <div class="text-end">
+                                    {{!-- <a href="/submitFeedback/{{doctor._id}}" class="btn_1">Submit review</a> --}}
+                                    <a href="/submitFeedback/{{doctor._id}}" class="btn_1">Submit review</a>
+                                </div>

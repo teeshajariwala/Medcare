@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {{> header}}
+</head>
+<style>
+    section {
+        background-color: #f5f8fa;
+        padding-top: 40px;
+        padding-bottom: 30px;
+        height: 100vh;
+    }
+
+    .profile-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 30px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+        text-align: center;
+        height: auto;
+        /* Adjust the height as needed */
+    }
+
+    .profile-header {
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        margin: 10px 0;
+        color: #333;
+    }
+
+    .profile-img {
+        width: 90px;
+        /* Set your desired width */
+        height: 90px;
+        /* Set your desired height */
+        border-radius: 50%;
+        display: block;
+        margin: 0 auto;
+        /* Center the image */
+        border: 1px solid #dcdcdc;
+    }
+
+
+    .profile-info {
+        text-align: center;
+    }
+
+    .profile-info p {
+        margin: 10px 0;
+        color: #555;
+    }
+
+    @media screen and (max-width: 768px) {
+        .profile-container {
+            padding: 10px;
+        }
+
+        .profile-info {
+            padding-left: 0;
+        }
+    }
+
+    .butn {
+        margin-top: 15px;
+        padding: 10px 10px;
+        margin-bottom: 28px;
+    }
+
+    .butn a {
+        background-color: #B4D4FF;
+        color: black;
+        padding: 10px;
+        text-decoration: none;
+        margin: 10px 10px;
+
+    }
+
+    .logout {
+        background-color: #000;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        width: 100%;
+        margin-bottom: 1rem;
+        margin-top: 3.5rem;
+        display: block;
+    }
+
+    .del {
+        background-color: #e74c3c;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        width: 100%;
+    }
+
+    .input-group {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+
+    .input-group i {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 18px;
+        color: #6e6e6e;
+        z-index: 1;
+        /* Add a higher z-index to place icons above input fields */
+    }
+
+    .input-field {
+        width: calc(100% - 3px);
+        /* Adjusted width to accommodate the icon */
+        padding: 10px 10px 10px 37px;
+        /* Adjusted padding for proper spacing */
+        border: none;
+        border-bottom: 2px solid #6e6e6e;
+        outline: none;
+        font-size: 16px;
+        border-radius: 0;
+        background-color: #f5f8fa
+    }
+
+    .login-btn {
+        background-color: #B4D4FF;
+        color: #101511;
+        padding: 14px 38px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        width: 100%;
+    }
+
+    .login-form {
+
+        border-radius: 8px;
+        text-align: center;
+        width: 100%;
+    }
+
+    .profile-set {
+        padding: 10px 70px;
+    }
+
+    .title-set {
+        margin-left: 14px;
+    }
+.input-group .edit-icon {
+        display: none;
+        position: absolute;
+        left: 95%;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 16px;
+        color: #6e6e6e;
+        cursor: pointer;
+    }
+
+    .input-group:hover .edit-icon {
+        display: inline-block;
+    }
+
+    .customSucess {
+        display: none;
+        color: #155724;
+        background-color: #d4edda;
+        /* Bootstrap's alert-danger text color */
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 5px;
+        text-align: center;
+        border: 1px solid #c3e6cb;
+        /* Bootstrap's alert-danger border color */
+        position: relative;
+        height: 3.2rem;
+    }
+</style>
+{{!-- .input-group .edit-icon {
+display: none;
+position: absolute;
+left: 95%;
+top: 50%;
+transform: translateY(-50%);
+font-size: 16px;
+color: #6e6e6e;
+cursor: pointer;
+}
+
+.input-group:hover .edit-icon {
+display: inline-block;
+}
+
+
+} --}}
+
+<body>
+    {{> docnavbar}}
+    <section>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7   profile-set ">
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <img src="/Images/{{doctor.image}}" alt="Profile Image" class="profile-img">
+                            <h2 id="profileName">Dr.{{ doctor.name }}</h2>
+                        </div>
+                        <div class="profile-info">
+                            <p><strong>Email:</strong><span id="profileEmail">{{ doctor.email }}</span></p>
+                            <!-- Add more details as needed -->
+                        </div>
+                        <form method="POST" action="/doc-logout" onsubmit="return confirmLogout()">
+                            <button type="submit" class="logout">Logout</button>
+                        </form>
+                        <form method="POST" action="/doc-del" id="deleteForm">
+                            <button type="button" class="del" onclick="confirmDelete()">Delete Account</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-xl-5 col-lg-5  book-setting">
+                    {{#if successMessage}}
+                    <div class="alert alert-success" role="alert">
+                        {{successMessage}}
+                    </div>
+                    {{/if}}
+
+                    {{#if errorMessage}}
+                    <div class="alert alert-danger" role="alert">
+                        {{errorMessage}}
+                    </div>
+                    {{/if}}
+                    <div class="butn">
+                        <a href="#" id="settingLink" onclick="toggleSettingForm()" class="setting">Setting</a>
+                    </div>
+
+                    <div class="setting-content" id="settingForm" style="display: none;">
+
+                        <h3 class="  title-set"> Profile Settings</h3>
+                      
+                            <div class="setting-frm">
+                            <div id="successMessage" class="customSucess" style="display: none;"></div>
+                            <form class="login-form" method="post" action="/update-doc" id="profileForm">
+                                <div class="input-group">
+                                    <input type="text" id="name" value="{{doctor.name}}"
+                                        name="name" class="input-field" style="text-transform:capitalize;"
+                                        required>
+                                    <i class="edit-icon fas fa-pen" onclick="enableEditMode('name')"></i>
+                                </div>
+
+                                
+                                <div class="input-group">
+                                    <input type="email" id="email" value="{{doctor.email}}" name="email"
+                                        class="input-field" required>
+                                    <i class="edit-icon fas fa-pen" onclick="enableEditMode('email')"></i>
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" name="age" id="Age"
+                                        value="{{doctor.age}}" class="input-field" required>
+                                    <i class="edit-icon fas fa-pen" onclick="enableEditMode('age')"></i>
+                                </div>
+
+                                <div class="input-group">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" id="no"
+                                        value="{{doctor.phone}}" name="no" class="input-field" required>
+                                    <i class="edit-icon fas fa-pen" onclick="enableEditMode('phone')"></i>
+                                </div>
+                                <div class="login-singup">
+                                    <button type="button" onclick="updateProfile()" class="login-btn">Update
+                                        Profile</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</body>
+<script>
+    function confirmDelete() {
+        // Display a confirmation dialog
+        const confirmed = confirm('Are you sure you want to delete your account?');
+
+        if (confirmed) {
+            // If the user confirms, submit the form
+            document.getElementById('deleteForm').submit();
+        } else {
+            // If the user cancels, do nothing
+        }
+    }
+
+    function confirmLogout() {
+        // Display a confirmation dialog
+        const confirmed = confirm('Are you sure you want to logout?');
+
+        // Return true if the user confirmed, otherwise, return false to cancel the form submission
+        return confirmed;
+    }
+
+
+    function toggleSettingForm() {
+        var settingForm = document.getElementById('settingForm');
+        if (settingForm.style.display === 'none' || settingForm.style.display === '') {
+            settingForm.style.display = 'block';
+        } else {
+            settingForm.style.display = 'none';
+        }
+    }
+
+    function confirmDelete() {
+        // Display a confirmation dialog
+        const confirmed = confirm('Are you sure you want to delete your account?');
+
+        if (confirmed) {
+            // If the user confirms, submit the form
+            document.getElementById('deleteForm').submit();
+        } else {
+            // If the user cancels, do nothing
+        }
+    }
+
+    function confirmLogout() {
+        // Display a confirmation dialog
+        const confirmed = confirm('Are you sure you want to logout?');
+
+        // Return true if the user confirmed, otherwise, return false to cancel the form submission
+        return confirmed;
+    }
+ function updateProfile() {
+        // Validate input fields before submitting the form
+        if (!validateProfileForm()) {
+            // If validation fails, return without making the AJAX request
+            return;
+        }
+
+        var form = document.getElementById('profileForm');
+        var formData = new FormData(form);
+
+        // Manually add required fields to formData
+        formData.set('name', document.getElementById('name').value);
+        formData.set('email', document.getElementById('email').value);
+        formData.set('age', document.getElementById('Age').value);
+        formData.set('no', document.getElementById('no').value);
+
+        // Convert FormData to JSON
+        var serializedData = {};
+        formData.forEach(function (value, key) {
+            serializedData[key] = value;
+        });
+
+        // Make an AJAX request
+        fetch('/update-doc', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(serializedData),
+        })
+            .then(response => response.json())
+            .then(data => {
+                // Handle the response data
+                if (data.success) {
+                    // Update the success message
+                    var successMessage = document.querySelector('.customSucess');
+                    if (successMessage) {
+                        successMessage.textContent = data.successMessage;
+                        successMessage.style.display = 'block';
+                    }
+
+                    // Update the displayed profile information dynamically
+                    var nameField = document.getElementById('name');
+                    var emailField = document.getElementById('email');
+                    var ageField = document.getElementById('Age');
+                    var phoneNumberField = document.getElementById('no');
+
+                    var profileName = document.getElementById('profileName'); // Updated this line
+                    var profileEmail = document.querySelector('.profile-info p');
+
+                    if (nameField) {
+                        nameField.value = data.profile.name;
+                        if (profileName) profileName.textContent = data.profile.name;
+                    }
+                    
+                    if (emailField) {
+                        emailField.value = data.profile.email;
+                        if (profileEmail) profileEmail.textContent = 'Email: ' + data.profile.email;
+                    }
+                    if (ageField) ageField.value = data.profile.age;
+                    if (phoneNumberField) phoneNumberField.value = data.profile.phone;
+
+                    // Optionally, toggle to the 'setting' view after updating the profile
+                    toggleView('setting');
+                } else {
+                    // Handle errors if needed
+                    console.error('Profile update failed:', data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Profile update failed:', error);
+            });
+    }
+
+    function validateProfileForm() {
+        var nameField = document.getElementById('name');
+        var emailField = document.getElementById('email');
+        var ageField = document.getElementById('Age');
+        var phoneNumberField = document.getElementById('no');
+
+        // Example validation (you can customize based on your requirements)
+        if (!nameField.value.trim()) {
+            alert('Please enter a name.');
+            return false;
+        }
+        if (!emailField.value.trim()) {
+            alert('Please enter email.');
+            return false;
+        }
+        if (!ageField.value.trim()) {
+            alert('Please enter age.');
+            return false;
+        }
+        if (!phoneNumberField.value.trim()) {
+            alert('Please enter phone number.');
+            return false;
+        }
+
+        return true; // All validations passed
+    }
+
+    function enableEditMode(inputId) {
+        var inputField = document.getElementById(inputId);
+        inputField.readOnly = false;
+        inputField.focus();
+    }
+
+
+
+</script>
+
+</html>

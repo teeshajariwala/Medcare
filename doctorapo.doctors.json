@@ -1,0 +1,92 @@
+[{
+  "_id": {
+    "$oid": "65e6b586c0c922877a4da9a4"
+  },
+  "name": "Arjun patel",
+  "email": "doctor1@gmail.com",
+  "phone": {
+    "$numberLong": "9081548076"
+  },
+  "age": 33,
+  "specialization": "Neurologist",
+  "yojoin": 2018,
+  "qualification": "Doctor of Medicine (MD)",
+  "qualification_starty": 2011,
+  "qualification_endy": 2015,
+  "experience": "Experienced MD with a strong foundation in internal medicine, specializing in patient-centered care and evidence-based practice. Proven ability to diagnose and treat a diverse range of medical conditions through effective communication and collaboration within multidisciplinary healthcare teams.",
+  "gender": "male",
+  "image": "doc1.webp",
+  "password": "123",
+  "cpassword": "123",
+  "active": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "65e6b601c0c922877a4da9a6"
+  },
+  "name": "Neha patel",
+  "email": "doctor2@gmail.com",
+  "phone": {
+    "$numberLong": "9081652673"
+  },
+  "age": 28,
+  "specialization": "Cardiologist",
+  "yojoin": 2022,
+  "qualification": "MD in Cardiology",
+  "qualification_starty": 2011,
+  "qualification_endy": 2017,
+  "experience": "Seasoned MD in Cardiology with extensive experience in diagnosing and treating a wide range of cardiovascular conditions. Proven expertise in interventional cardiology, echocardiography, and patient-centric care, contributing to positive patient outcomes and advancements in cardiovascular health.",
+  "gender": "female",
+  "image": "doc3.webp",
+  "password": "n123",
+  "cpassword": "n123",
+  "active": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "65e6b6bfc0c922877a4da9aa"
+  },
+  "name": "Aarav Desai",
+  "email": "doctor3@gmail.com",
+  "phone": {
+    "$numberLong": "9024537721"
+  },
+  "age": 34,
+  "specialization": "Orthopedic",
+  "yojoin": 2020,
+  "qualification": "Doctor of Medicine (orthopedic surgeons)",
+  "qualification_starty": 2011,
+  "qualification_endy": 2015,
+  "experience": "Orthopedic surgeons typically undergo around 13 years of education and training, including medical school, a five-year residency, and optional fellowships. Their experience accumulates through surgical practice and ongoing learning in this specialized field.",
+  "gender": "male",
+  "image": "doc5.webp",
+  "password": "a1234",
+  "cpassword": "a1234",
+  "active": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "65e6b72ec0c922877a4da9ac"
+  },
+  "name": "Serena Everglow",
+  "email": "doctor4@gmail.com",
+  "phone": {
+    "$numberLong": "9854309283"
+  },
+  "age": 36,
+  "specialization": "Dermatologist",
+  "yojoin": 2019,
+  "qualification": "Doctor of Medicine (orthopedic surgeons)",
+  "qualification_starty": 2012,
+  "qualification_endy": 2016,
+  "experience": "i gaining hands-on experience in diagnosing and treating various skin conditions. Many dermatologists accumulate several years of practice, fostering expertise in skincare, dermatological procedures, and advanced treatments.",
+  "gender": "female",
+  "image": "doc2.webp",
+  "password": "s123",
+  "cpassword": "s123",
+  "active": false,
+  "__v": 0
+}]

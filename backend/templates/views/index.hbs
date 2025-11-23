@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  {{> header}}
+
+
+</head>
+<style>
+  .inactive-doctor {
+  opacity: 0.6; 
+ {{!-- display: none; --}}
+  
+ 
+}
+
+.inactive-text {
+  color: gray; /* Set the color to your preference */
+  /* Add any other styling for the inactive text */
+}
+</style>
+<body>
+
+  <!-- navbar -->
+
+  {{> navbar}}
+
+
+  <!-- home section -->
+  <section data-bs-version="5.1" class="header1 supplym5 sec-2-bg mbr-fullscreen" id="header1-1">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-6">
+          <div class="title-wrapper">
+            <h1 class="mbr-section-title mbr-fonts-style display-1">Health is Wealth Keep it Healthy</h1>
+
+            <div class="mbr-section-btn"><a class="btn display-4" href="#">
+                <strong>Take Service</strong>
+              </a></div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="image-wrapper">
+
+            <img class="image_1"
+              src="https://media.istockphoto.com/id/1324292283/photo/shot-of-a-diverse-group-of-medical-professionals-in-a-hospitals.jpg?s=612x612&w=0&k=20&c=Jfrlm02ShAJJC90DClQK0ScG6DqhEMQ3tW4KOZKlzKA="
+              alt="">
+            <!-- <img class="image_2" src="Images/hospital3.png" alt=""> -->
+
+            <!-- <img class="image_3" src="https://media.istockphoto.com/id/1290139310/vector/vector-of-a-medical-staff-group-of-doctors-and-nurses.jpg?s=612x612&w=0&k=20&c=cYvcXpTZhDWtfd0uZu6vucPOdHP0Zr3I1La0uKsb4rg=" alt=""> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- service -->
+  <section class="sec-3-bg" id="service">
+    <div class="container">
+      <div class="main-title">
+        <h2> THE BEST MEDICAL SERVICES
+        </h2>
+        <P class="title_des">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Facere necessitatibus recusandae
+          in optio consequuntur quo dignissimos amet sint officia asperiores molestiae, provident, magni incidunt
+          impedit culpa tempore sapiente omnis delectus.
+        </P>
+      </div>
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="box_feat" id="icon_1">
+
+            <h3 class="ser-title"><a href="/loc">Find A Location</a></h3>
+            <p>World-Class Care For Everyone . Our Health System Offers Unmatched , Expert Health Care</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="box_feat" id="icon_2">
+
+            <h3 class="ser-title"><a href="/search">Book Appointment</a></h3>
+            <p>World-Class Care For Everyone . Our Health System Offers Unmatched , Expert Health Care</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="box_feat" id="icon_3">
+
+            <h3 class="ser-title"><a href="/search">Find a Doctor</a></h3>
+            <p>World-Class Care For Everyone . Our Health System Offers Unmatched , Expert Health Care</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+ 
+
+  <!-- about us -->
+  <section class="sec-4-bg " id="about">
+    <div class="container">
+
+      <div class="row mt-5">
+
+
+        <div class="col-lg-6 col-md-12">
+          <img
+            src="https://img.freepik.com/free-vector/people-walking-sitting-hospital-building-city-clinic-glass-exterior-flat-vector-illustration-medical-help-emergency-architecture-healthcare-concept_74855-10130.jpg?size=626&ext=jpg&ga=GA1.1.632798143.1705363200&semt=sph"
+            alt="" class="img-fluid about-img" />
+        </div>
+        <div class="col-lg-6">
+          <div class=" my-4 text-center ps-5">
+            <h4>Proud To Be One Of The Nations Best</h4>
+            <p>
+              At Booksy, we are more than just a bookstore; we are passionate purveyors of the written word, curators of
+              stories, and guardians of imagination. Nestled [Location], our haven is a paradise for book lovers, where
+              the scent of fresh pages beckons you to explore the literary wonders that lie within.
+            </p>
+            <P class="details" style="display: none;">
+              Founded in 2018, Booksy had humble beginnings as a small, independent bookstore with a dream to create a
+              literary sanctuary. Over the years, our love for books and our dedication to fostering a vibrant reading
+              community have fueled our growth and garnered the affection of bookworms far and wide.
+            </P>
+            <P class="details" style="display: none;">
+              Founded in 2018, Booksy had humble beginnings as a small, independent bookstore with a dream to create a
+              literary sanctuary. Over the years, our love for books and our dedication to fostering a vibrant reading
+              community have fueled our growth and garnered the affection of bookworms far and wide.
+            </P>
+            <button class="btn  read-more ">Read more</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- doctors -->
+
+  <section data-bs-version="5.1" class="slider1 mbr-embla sec-5-bg" id="gallery">
+    <div class="position-relative">
+      <div class="col-12">
+        <h2 class="mbr-section-title mbr-fonts-style display-2">
+          OUR DOCTORS
+        </h2>
+      </div>
+      <div class="embla" data-skip-snaps="true" data-align="center" data-contain-scroll="trimSnaps" data-loop="true"
+        data-auto-play-interval="5" data-draggable="true">
+        <div class="embla__viewport container-fluid">
+          <div class="embla__container">
+            {{#each doctors}}
+            <div class="embla__slide slider-image item" style="margin-left: 1rem; margin-right: 1rem;">
+    <div class="card-wrap {{#unless active}}inactive-doctor{{/unless}}">
+                <div class="item-wrapper position-relative">
+                  <div class="image-wrap">
+                    <img src="/Images/{{image}}" alt="{{this.name}}">
+                  </div>
+                </div>
+                <div class="content-wrap">
+                  <h4 class="mbr-card-title mbr-fonts-style display-7 text-center">
+  {{#if active}}
+            <a class="shop-title" href="/doctor-details/{{this._id}}">View Details</a>
+          {{else}}
+            <span class="inactive-text shop-title">Not available</span>
+          {{/if}}                  </h4>
+                  <p class="mbr-text mbr-fonts-style display-4">
+                    Dr.{{this.name}}
+                  </p>
+                  <p class="mbr-text mbr-fonts-style display-4">
+                    Specialization: {{this.specialization}}
+                  </p>
+                </div>
+              </div>
+            </div>
+            {{/each}}
+         
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ {{!-- customer qu & ans --}}
+  <section class="sec-6-bg">
+    <div class="container">
+      <div class="row">
+          <div style="text-align: center;">
+              <h3 class="" >Most questions by our beloved patients</h3>
+            </div>
+        <div class="col-lg-6 col-md-12">
+        <div class="img-con">
+          <img src="https://th.bing.com/th/id/R.6a8525a30aff0d52fd9981fd5a91ed7a?rik=RA2PBDbsIq1%2fVA&riu=http%3a%2f%2fgetwallpapers.com%2fwallpaper%2ffull%2fc%2f8%2fd%2f302257.jpg&ehk=Bgu8TZHbaSC1yzpfJIIX70QVhVcqbKONzkv5Y1CATTw%3d&risl=&pid=ImgRaw&r=0" alt="">
+        </div>
+        </div>
+        <div class="col-lg-6 col-md-12 quans">
+          
+          
+            
+               <div class="question">
+                <div class="ques-container">
+                  <div class="quinfo">
+                  <span class="qu1">What is your medical care? </span>
+                  <button type="button" class=" btn-plus" onclick="toggleContent(this)">+</button>
+                 </div>
+                  <div class="additional-content">
+                    <p>Our medical care focuses on personalized and comprehensive services, addressing each patient's unique needs with utmost care and expertise. Your well-being is our top priority.</p>
+                  </div>
+                </div>
+                <div class="ques-container">
+                  <div class="quinfo">
+                  <span class="qu1">What happens if i need to go a hospital? </span>
+                  <button type="button" class=" btn-plus" onclick="toggleContent(this)">+</button>
+                  </div>
+                  <div class="additional-content">
+                    <!-- Additional content goes here -->
+                    <p>One medical was founded on a better model of care one designed around patients needs that provides a higher level of qulity and service affordably.</p>
+                  </div>
+                </div>
+                <div class="ques-container">
+                  <div class="quinfo">
+                  <span class="qu1">Can i visit your medical office? </span>
+                  <button type="button" class=" btn-plus" onclick="toggleContent(this)">+</button>
+                  </div>
+                  <div class="additional-content">
+                    <p>Certainly! You're welcome to visit our medical office for a consultation or any medical assistance you may need. We look forward to serving you.</p>
+                  </div>
+                </div>
+                <div class="ques-container">
+                  <div class="quinfo">
+                  <span class="qu1">Does you provide urgent care? </span>
+                  <button type="button" class=" btn-plus" onclick="toggleContent(this)">+</button>
+                 </div>
+                  <div class="additional-content">
+                    <!-- Additional content goes here -->
+                    <p>Yes, we do provide urgent care services to address immediate medical needs and emergencies. Your well-being is our priority.</p>
+                  </div>
+                </div>
+              </div>
+           
+          
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- footer -->
+  {{> footer}}
+  <a href="#top" class="scroll-to-top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up-circle"
+      viewBox="0 0 16 16">
+      <path
+        d="M0 8A8 8 0 1 0 8 0a8 8 0 0 0 0 16A8 8 0 0 0 0 8zM8 1a7 7 0 0 1 7 7c0 3.177-2.44 5.78-5.557 5.97l-.288-.258a.5.5 0 0 1 .127-.77l2.91-1.56a.5.5 0 0 1 .697.492l-.015 3.566a.5.5 0 0 1-.502.5l-4.5-.001a.5.5 0 0 1-.5-.5l.014-3.57a.5.5 0 0 1 .698-.492l2.91 1.56a.5.5 0 0 1 .127.77l-.289.257C2.438 14.78 0 12.177 0 9A7 7 0 0 1 8 1z" />
+    </svg>
+  </a>
+
+</body>
+<script>
+  //draging shoping book  
+  const sliderContainer = document.querySelector(".embla__container");
+  let isDragging = false;
+  let startX;
+  let scrollLeft;
+
+  sliderContainer.addEventListener("mousedown", (e) => {
+    isDragging = true;
+    startX = e.pageX;
+    scrollLeft = sliderContainer.scrollLeft;
+  });
+
+  document.addEventListener("mouseup", () => {
+    isDragging = false;
+  });
+
+  document.addEventListener("mouseleave", () => {
+    isDragging = false;
+  });
+
+  document.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX;
+    const walk = (x - startX) * 1.5; // Adjust the scroll speed as needed
+    sliderContainer.scrollLeft = scrollLeft - walk;
+  });
+
+
+
+
+
+  function toggleContent(button) {
+    const container = button.closest('.ques-container');
+    const additionalContent = container.querySelector('.additional-content');
+    
+    // Toggle content visibility
+    additionalContent.style.display = additionalContent.style.display === 'none' ? 'block' : 'none';
+    
+    // Change button text based on content visibility
+    button.textContent = additionalContent.style.display === 'none' ? '+' : '-';
+  }
+</script>
+
+</html>

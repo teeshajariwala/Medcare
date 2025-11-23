@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {{>header}}
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        text-decoration: none;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+
+    .feedback-content table {
+        width: 80%;
+        margin: 0 auto;
+        border-collapse: collapse;
+        margin-top: 40px;
+
+    }
+
+    .feedback-content th {
+        background-color: #f2f2f2;
+    }
+
+    .feedback-content th,
+    .feedback-content td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+
+    .feedback-content h3 {
+        margin-top: 50px;
+    }
+
+    .btn-delete {
+        background-color: #000;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 10px;
+        color: #fff;
+    }
+</style>
+
+<body>
+    {{>adminnavbar}}
+    <section class="">
+        <div class="container">
+            <div class="row">
+                <div class="feedback-content">
+
+
+                    <h3 style="margin-bottom: 1rem;" class="text-center">Feedbacks</h3>
+                   
+                   
+                  <div id="successAlert" class="alert alert-success alert-dismissible fade show" role="alert"
+                        style="display: none;">
+                        <strong>Success!</strong> Feedback deleted successfully.
+                        <button id="closeSuccessAlert" type="button" class="btn-close" aria-label="Close"></button>
+                    </div>
+                    <table class="table" id="feedbackTable">
+                        <!-- Table structure for feedbacks -->
+                        <thead>
+                            <tr>
+                                <th>Doctor</th>
+                                <th>Name</th>
+                                <th>Rating</th>
+                                <th>Feedbacks</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feedbackTableBody">
+                           
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>
+                                    <button class="btn-delete" onclick="confirmDelete('{{_id}}')">Delete</button>
+                                </td>
+                            </tr>
+                          
+                        </tbody>
+                    </table>
+                
+                 
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+
+<script>
+   $(document).ready(function () {
+  // Function to fetch feedback data
+  function fetchFeedbackData() {
+    $.ajax({
+      url: '/api/all-doctors-feedback',
+      type: 'GET',
+      success: function (data) {
+        if (Array.isArray(data)) {
+          populateFeedbackTable(data);
+        } else {
+          console.error('Invalid data format:', data);
+        }
+      },
+      error: function (error) {
+        console.error('Error fetching feedback:', error);
+      }
+    });
+  }
+
+            // Function to populate the feedback table
+            function populateFeedbackTable(data) {
+                var tableBody = $('#feedbackTableBody');
+                tableBody.empty(); // Clear existing rows
+
+                data.forEach(function (feedback) {
+                    var row = $('<tr>');
+                    row.append($('<td>').text(feedback.doctorId.name));
+                    row.append($('<td>').text(feedback.userId.name));
+                    row.append($('<td>').text(feedback.rating));
+                    row.append($('<td>').text(feedback.feedbackText));
+                    var formattedDate = new Date(feedback.createdAt).toLocaleDateString('en-GB', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric'
+                    });
+                    row.append($('<td>').text(formattedDate));
+                    var deleteButton = $('<button>').addClass('btn-delete').text('Delete').click(function () {
+                        confirmDelete(feedback._id);
+                    });
+                    row.append($('<td>').append(deleteButton));
+                    tableBody.append(row);
+                });
+            }
+
+            // Function to handle confirmation and delete
+            function confirmDelete(feedbackId) {
+                if (confirm('Are you sure you want to delete this feedback?')) {
+                    $.ajax({
+                        url: '/api/delete-feedback/' + feedbackId,
+                        type: 'DELETE',
+                        success: function (response) {
+                            // Display success message
+                            $('#successAlert').show();
+                            // Refresh feedback table
+                            fetchFeedbackData();
+                        },
+                        error: function (error) {
+                            console.error('Error deleting feedback:', error);
+                        }
+                    });
+                }
+            }
+
+            // Call the fetchFeedbackData function when the page loads
+            fetchFeedbackData();
+        });
+
+       
+      $(document).ready(function () {
+        // Function to close the success alert
+        $('#closeSuccessAlert').click(function () {
+            $('#successAlert').alert('close'); // Close the alert using Bootstrap's alert method
+        });
+    });
+</script>
+
+</html>

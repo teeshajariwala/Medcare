@@ -1,0 +1,6 @@
+1.how to run 
+->npm run devstart
+2.run browser
+->localhost:3000
+3.any other name file run
+->localhost:3000/login1

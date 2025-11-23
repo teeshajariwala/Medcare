@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome (Bootstrap Icons) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style1.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
+</style>
+</head>
+<style>
+body {
+    background-color: #f5f8fa; /* Set a background color for the body */
+    margin: 0; /* Remove default body margin */
+}
+
+.sec-lg {
+    padding: 50px 0; /* Add padding to create space between navbar and section */
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+}
+
+.login-form {
+    margin: 20px; /* Add margin to separate the form from its container */
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+
+  
+  .login-form h2 {
+    margin-bottom: 20px;
+  }
+  
+  
+  .input-group {
+    position: relative;
+    margin-bottom: 20px;
+  }
+  
+  
+  .input-group i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #6e6e6e;
+    z-index: 1; /* Add a higher z-index to place icons above input fields */
+  }
+  
+  .input-field {
+    width: calc(100% - 3px); /* Adjusted width to accommodate the icon */
+    padding: 10px 10px 10px 37px; /* Adjusted padding for proper spacing */
+    border: none;
+    border-bottom: 2px solid #6e6e6e;
+    outline: none;
+    font-size: 16px;
+    border-radius: 0;
+  }
+  
+  
+  .login-btn {
+      background-color: #B4D4FF;
+      color: #101511;
+      padding: 14px 38px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+  }
+  
+  /* .login-btn:hover {
+    background-color: #eafa72;
+    color:#101511;
+  } */
+  
+  
+  .login-form a {
+    text-decoration: none;
+    color: #6e6e6e;
+    margin-right: 10px;
+  }
+  
+  
+  .close-button {
+    position: relative;
+      top: -18rem;
+      right: -13rem;
+    cursor: pointer;
+    font-size: 14px;
+    color: white;
+    background-color: black;
+    border-radius: 10px;
+    padding: 1px 6px;
+  }
+  .close-button:hover{
+    background-color: #eafa72;
+    color: #101511;
+    border: none
+  }
+  
+  .forgot-signup-links {
+    margin-top: 9px;
+    align-items: center; /* Vertically align the links with the button */
+  }
+  
+  .forgot-signup-links a {
+    text-decoration: none;
+    color: #6e6e6e;
+    margin-right: 10px;
+  }
+  .forgot-signup-links a:hover{
+    text-decoration: underline !important;
+    color: #101511;
+  }
+  .sec-lg{
+    background-color: #f5f8fa;
+  }
+
+
+/* Add any additional styling as needed */
+
+  </style>
+<body>
+     <!-- navbar -->
+  {{!-- <nav class="navbar navbar-expand-lg sec-1-bg  navbar-fixed-top  ">
+    <div class="container nav-div bg-light  d-flex justify-content-between">
+      <a class="navbar-brand" href="javascript:void(0)"><img src="https://www.ansonika.com/findoctor/img/logo.png" class="img-responsive" style="max-width: 100px;" alt=""></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mynavbar">
+        <div class="collapsed-nav-container">
+        <ul class="navbar-nav  me-auto mb-2 mb-lg-0">
+          <li class="nav-item active">
+            <a class="nav-link display-4 " href="home1.html"  id="home-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link display-4" href="#about"  id="about-link">About us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link display-4" href="#shop"  id="shop-link">Service</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link display-4" href="search.html"  id="contect-link">Find Doctor</a>
+          </li>
+         
+        </ul>
+      </div>
+   
+
+        <form class="d-flex nav-form">
+          <!-- <a class="nav-icon-link search-icon" href="search.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+              <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+            </svg>
+          </a> -->
+          <!-- <a class="nav-icon-link search-icon" href="javascript:void(0)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart-fill" viewBox="0 0 16 16">
+              <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+            </svg>
+          </a> -->
+          <a class="nav-icon-link search-icon" href="javascript:void(0)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+              <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+            </svg>
+          </a>
+        </form>
+        
+        
+      </div>
+    </div>
+  </nav> --}}
+   {{> navbar}}
+  <!-- login -->
+    <section  class="sec-lg">
+    <div class="login-container">
+        <div class="login-form">
+            <h2>Sign up</h2>
+                   {{#if successMessage}}
+                <div class="alert alert-success d-flex align-items-center justify-content-center" role="alert" style="height:2.5rem;">
+                    {{successMessage}}
+                </div>
+                {{/if}}
+
+                {{#if errorMessage}}
+                <div class="alert alert-danger d-flex align-items-center justify-content-center" role="alert" style="height:2.5rem;">
+                    {{errorMessage}}
+                </div>
+                {{/if}}
+            <form class="login-frm" action="/register1" method="post">
+               
+                <div class="input-group">
+                    <i class="bi bi-person-fill"></i>
+                    <input type="text" placeholder="Full Name" name="name" required class="input-field">
+                </div>
+                <div class="input-group">
+                    <i class="bi bi-envelope-fill"></i>
+                    <input type="email" placeholder="Email" required class="input-field" name="email">
+                </div>
+                <div class="input-group">
+                    <i class="bi bi-telephone-fill"></i>
+                    <input type="number" placeholder="Number" required class="input-field" name="number">
+                </div>
+                <!-- <div class="input-group">
+                    <i class="bi bi-person-vcard-fill"></i>
+                    <input type="text" placeholder="Address" required class="input-field">
+                </div> -->
+                <!-- <div class="input-group">
+                    <i class="bi bi-file-earmark-fill"></i>
+                    <input type="file" placeholder="file" required class="input-field">
+                </div> -->
+      <div class="input-group">
+                        <i class="bi bi-calendar"></i>
+                        <input type="number" name="age" class="input-field" placeholder="Enter your age" />
+                    </div>
+                    <div class="input-group-gender">
+                        
+                        <input type="radio" id="male" name="gender" value="male" required>
+                        <label for="male" class="label-field">Male</label>
+
+                        <input type="radio" id="female" name="gender" value="female" required>
+                        <label for="female" class="label-field">Female</label>
+                    </div>
+                <div class="input-group">
+                    <i class="bi bi-unlock-fill"></i>
+                    <input type="password" placeholder="Password" required class="input-field" name="password">
+                </div>
+                <div class="input-group">
+                    <i class="bi bi-lock-fill"></i>
+                    <input type="password" placeholder="Confirm password" required class="input-field" name="cfmpassword">
+                </div> 
+                <div class="login-singup">
+                    <button type="submit" class="login-btn">Sing up</button>
+                    <div class="forgot-signup-links">
+                        <strong> <a href="#">Already user?</a></strong><a href="/login1" class="singup-link">Login</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- footer -->
+{{> footer}}
+</body>
+</html>

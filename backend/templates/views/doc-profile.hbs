@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Profile</title>
+</head>
+{{> header}}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        margin: 0;
+        padding: 0;
+    }
+
+    section {
+        background-color: #f5f8fa;
+        padding-top: 40px;
+        padding-bottom: 30px;
+    }
+
+    .completed-icon {
+        color: #28a745;
+        /* Green color for the tick */
+        font-size: 18px;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .info {
+        margin-top: 50px;
+    }
+
+    .profile-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 30px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+        text-align: center;
+        height: auto;
+        /* Adjust the height as needed */
+    }
+
+    .profile-header {
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        margin: 10px 0;
+        color: #333;
+    }
+
+    .profile-img {
+        width: 90px;
+        /* Set your desired width */
+        height: 90px;
+        /* Set your desired height */
+        border-radius: 50%;
+        display: block;
+        margin: 0 auto;
+        /* Center the image */
+        border: 1px solid #dcdcdc;
+    }
+
+
+    .profile-info {
+        text-align: center;
+    }
+
+    .profile-info p {
+        margin: 10px 0;
+        color: #555;
+    }
+
+    @media screen and (max-width: 768px) {
+        .profile-container {
+            padding: 10px;
+        }
+
+        .profile-info {
+            padding-left: 0;
+        }
+    }
+
+    .butn {
+        margin-top: 15px;
+        padding: 10px 10px;
+        margin-bottom: 28px;
+    }
+
+    .butn a {
+        background-color: #B4D4FF;
+        color: black;
+        padding: 10px;
+        text-decoration: none;
+        margin: 10px 10px;
+
+    }
+
+
+    .my-booking-content,
+    .setting-content {
+        display: none;
+    }
+
+    .my-booking .my-booking-content,
+    .setting .setting-content {
+        display: block;
+    }
+
+    .my-booking {
+        background-color: #B4D4FF;
+        border: 1px solid #ffffff;
+        border-radius: 5px;
+    }
+
+    .setting {
+        background-color: #ffffff;
+        /* Default background color for Setting */
+        border: 1px solid #B4D4FF;
+        /* Default border color for Setting */
+        border-radius: 5px;
+    }
+
+
+    .logout {
+        background-color: #000;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        width: 100%;
+        margin-bottom: 1rem;
+        margin-top: 3.5rem;
+        display: block;
+    }
+
+    .del {
+        background-color: #e74c3c;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        width: 100%;
+    }
+
+    .appointment-container {
+        max-width: 600px;
+        /* Adjust the maximum width as needed */
+        margin: 0 auto;
+        margin-top: 20px;
+        /* Add margin between the table and the content above it */
+    }
+
+    .appointment-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 28px 17px
+    }
+
+    .appointment-table th,
+    .appointment-table td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+
+    .appointment-table th {
+        background-color: #f2f2f2;
+    }
+
+    .mybook-con {
+        margin: 10px;
+    }
+
+    .mybook-con h4 {
+        font-size: 1.5rem;
+        margin: 24px 17px;
+    }
+
+    .login-form {
+        margin: 20px;
+        /* Add margin to separate the form from its container */
+        padding-right: 10rem;
+        border-radius: 8px;
+        text-align: center;
+
+        width: 100%;
+    }
+
+
+
+    .login-form h2 {
+        margin-bottom: 20px;
+    }
+
+
+    .input-group {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+
+    .input-group i {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 18px;
+        color: #6e6e6e;
+        z-index: 1;
+        /* Add a higher z-index to place icons above input fields */
+    }
+
+    .input-field {
+        width: calc(100% - 3px);
+        /* Adjusted width to accommodate the icon */
+        padding: 10px 10px 10px 37px;
+        /* Adjusted padding for proper spacing */
+        border: none;
+        border-bottom: 2px solid #6e6e6e;
+        outline: none;
+        font-size: 16px;
+        border-radius: 0;
+        background-color: #f5f8fa
+    }
+
+
+    .login-btn {
+        background-color: #B4D4FF;
+        color: #101511;
+        padding: 14px 38px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        width: 100%;
+    }
+
+    .setting-content h3 {
+        margin-left: 30px;
+    }
+
+    .profile-set {
+        padding: 10px;
+    }
+
+    .profile-header h2 {
+        margin-top: 1rem;
+    }
+
+    .past-appointment {
+        color: #dc3545;
+        /* Red color for the cross */
+        font-size: 18px;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    #customAlert {
+        display: none;
+        background-color: #f8d7da;
+        /* Bootstrap's alert-danger background color */
+        color: #721c24;
+        /* Bootstrap's alert-danger text color */
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 5px;
+        text-align: center;
+        border: 1px solid #f5c6cb;
+        /* Bootstrap's alert-danger border color */
+        position: relative;
+        height: 3.2rem;
+    }
+
+    #closeAlert {
+        cursor: pointer;
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 18px;
+        color: #721c24;
+        /* Bootstrap's alert-danger text color */
+        font-weight: bold;
+    }
+
+    .complete-button {
+        background: transparent;
+    }
+
+    .complete-button:hover {
+        text-decoration: underline;
+    }
+
+    .completed-icon:hover {
+        text-decoration: none;
+    }
+</style>
+
+<body>
+
+
+    <section class="">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5   profile-set ">
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <img src="/Images/{{doctor.image}}" alt="{{doctor.firstname}}" class="profile-img">
+                            <h2>{{ doctor.firstname }} {{doctor.lastname}}</h2>
+                        </div>
+                        <div class="profile-info">
+                            <p><strong>Email:</strong> {{ doctor.email }}</p>
+                            <!-- Additional user information as needed -->
+                        </div>
+                        <form method="POST" action="/doc-logout" onsubmit="return confirmLogout()">
+                            <button type="submit" class="logout">Logout</button>
+                        </form>
+                        <form method="POST" action="/doc-del" id="deleteForm">
+                            <button type="button" class="del" onclick="confirmDelete()">Delete Account</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-xl-7 col-lg-7  book-setting">
+                
+                    <div class="butn">
+                        <a href="#" id="myBookingLink" onclick="toggleView('myBooking')" class="my-booking">My
+                            booking</a>
+                        <a href="#" id="settingLink" onclick="toggleView('setting')" class="setting">Setting</a>
+                    </div>
+                    <div class="setting-content">
+
+                        <h3 class=""> Profile Settings</h3>
+                        <div class="setting-frm">
+                            <form class="login-form" method="post" action="">
+                                <div class="input-group">
+
+                                    <input type="text" id="name" placeholder="name" name="name" class="input-field">
+                                </div>
+                                <div class="input-group">
+
+                                    <input type="email" id="email" placeholder="Email" name="email" class="input-field">
+                                </div>
+                                <div class="input-group">
+
+                                    <input type="password" name="password" id="password" placeholder="Password"
+                                        class="input-field">
+                                </div>
+                                <div class="login-singup">
+                                    <button type="submit" class="login-btn">Update Profile </button>
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="my-booking-content">
+                        <div class="mybook-con">
+
+                            <h3 style="margin-bottom:1rem;">Appointments</h3>
+                            <div id="customAlert">
+                                <span id="closeAlert">&times;</span>
+                                <p id="alertMessage"></p>
+                            </div>
+                            <table class="table" id="myBookingTable">
+                                <thead>
+                                    <tr>
+                                        <th>Patient Name</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Action</th>
+                                        {{!-- Add more columns as needed --}}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{#each doctorAppointments}}
+                                    <tr>
+                                        <td>{{this.userId.name}}</td>
+                                        <td>{{formatDate this.preferredDate}}</td>
+                                        <td>{{this.preferredTime}}</td>
+                   <td> <button>pendding</button> </td>
+                   <td><button>cancel</td>
+
+
+
+
+                                    </tr>
+                                    {{/each}}
+                                </tbody>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+<script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Set My Booking as default
+        toggleView('myBooking');
+    });
+    function submitForm() {
+        var fileInput = document.getElementById('profilePicture');
+        var form = fileInput.closest('form');
+        form.submit();
+    }
+
+    function toggleView(view) {
+        var myBookingLink = document.getElementById('myBookingLink');
+        var settingLink = document.getElementById('settingLink');
+        var myBookingContent = document.querySelector('.my-booking-content');
+        var settingContent = document.querySelector('.setting-content');
+
+        if (view === 'myBooking') {
+            myBookingLink.classList.add('active');
+            settingLink.classList.remove('active');
+            myBookingContent.style.display = 'block';
+            settingContent.style.display = 'none';
+        } else if (view === 'setting') {
+            myBookingLink.classList.remove('active');
+            settingLink.classList.add('active');
+            myBookingContent.style.display = 'none';
+            settingContent.style.display = 'block';
+        }
+
+        // Set background colors and borders based on the active class
+        myBookingLink.style.backgroundColor = myBookingLink.classList.contains('active') ? '#B4D4FF' : '#ffffff';
+        myBookingLink.style.border = myBookingLink.classList.contains('active') ? '1px solid #ffffff' : '1px solid #B4D4FF';
+
+        settingLink.style.backgroundColor = settingLink.classList.contains('active') ? '#B4D4FF' : '#ffffff';
+        settingLink.style.border = settingLink.classList.contains('active') ? '1px solid #ffffff' : '1px solid #B4D4FF';
+    }
+
+
+
+    function formatDate(dateString) {
+        const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+        const formattedDate = new Date(dateString).toLocaleDateString(undefined, options);
+        return formattedDate;
+    }
+
+
+    function confirmDelete() {
+        // Display a confirmation dialog
+        const confirmed = confirm('Are you sure you want to delete your account?');
+
+        if (confirmed) {
+            // If the user confirms, submit the form
+            document.getElementById('deleteForm').submit();
+        } else {
+            // If the user cancels, do nothing
+        }
+    }
+
+    function confirmLogout() {
+        // Display a confirmation dialog
+        const confirmed = confirm('Are you sure you want to logout?');
+
+        // Return true if the user confirmed, otherwise, return false to cancel the form submission
+        return confirmed;
+    }
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+</html>

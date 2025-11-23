@@ -1,0 +1,15 @@
+<!-- Your feedback submission form HTML -->
+<form action="" method="post">
+  <!-- Add your form fields here -->
+  <label for="rating">Rating:</label>
+  <input type="number" name="rating" id="rating" required>
+
+  <label for="feedbackText">Feedback:</label>
+  <textarea name="feedbackText" id="feedbackText" required></textarea>
+
+  <input type="hidden" name="doctorId" value="{{doctor._id}}">
+  <input type="hidden" name="userId" value="{{user._id}}">
+
+  <input type="submit" value="Submit Review">
+</form>
+

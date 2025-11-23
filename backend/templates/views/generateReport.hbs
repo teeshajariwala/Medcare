@@ -1,0 +1,181 @@
+<!-- generateReport.hbs -->
+<html>
+
+<head>
+    <title>Generate Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Latest compiled JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- for icon -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Add these script and link tags in your HTML file -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.7/handlebars.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-... (integrity value) ..." crossorigin="anonymous" />
+</head>
+<style>
+    body {
+        padding: 0px;
+        margin: 0px;
+        background-color: #f5f8fa;
+    }
+
+    .frm-report {
+        padding: 10px 100px;
+    }
+
+
+    .frm-report {
+        padding: 10px 100px;
+    }
+
+    .form-select,
+    .form-control {
+        margin-bottom: 10px;
+        /* Add some bottom margin for spacing between elements */
+    }
+
+    label {
+        display: inline-block;
+        width: 120px;
+        /* Set a fixed width for the labels */
+        text-align: right;
+        /* Align text to the right within the label */
+        margin-bottom: 5px;
+        margin-right: 15px;
+    }
+
+    .btn-report button {
+        width: 100%;
+        background-color: black;
+        color: white;
+        padding: 6px;
+    }
+
+    .report-info {
+        background-color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        margin-top: 4rem;
+        padding: 10px;
+    }
+
+    .report-info h4 {
+        margin-top: 10px;
+    }
+
+    .report-display {
+        background-color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        margin: 4rem 2rem;
+        padding: 10px;
+    }
+
+    th {
+        background-color: #e8e8e8;
+    }
+
+    th td {
+        border-bottom: 1px solid #ddd;
+    }
+    .report-table{
+        padding: 20px;
+    }
+      table {
+        width: 80%;
+        margin-top: 20px;
+        border-collapse: collapse;
+        background-color: #fff;
+    }
+      
+</style>
+
+<body>
+    {{> adminnavbar}}
+    <div class="container">
+           
+
+        <div class="report-info">
+            <h4 class="text-center ">Generate Report</h4>
+            <div class="frm-report">
+                <form action="/generateReport" method="post">
+                    <div class="input-group">
+                        <label for="doctor">Select Doctor</label>
+                        <select name="doctor" id="doctor" class="form-select">
+                            <option value="">select doctor</option>
+                            {{#each doctors}}
+                            <option value="{{_id}}">{{name}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                    <div class="input-group">
+
+                        <label for="startDate">Form Date</label>
+                        <input type="date" name="startDate" id="startDate" required class="form-control">
+                    </div>
+                    <div class="input-group">
+
+                        <label for="endDate">To Date</label>
+                        <input type="date" name="endDate" id="endDate" required class="form-control">
+                    </div>
+                    <div class="btn-report">
+                        <button type="submit"  onclick="generateReport()">Generate Report</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    
+       
+
+        {{!-- <div class="report-display">
+            {{#if doctor}}
+
+            <h6 class="text-center">Report of Dr.{{doctor.name}}</h6>
+           
+        
+            {{/if}}
+
+            {{#if appointments.length}}
+            <h5 class="text-center my-3">Report from {{formattedStartDate}} to {{formattedEndDate}}</h5>
+             <hr>
+            <div class="report-table">
+            <table class="table" id="usersTable">
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each appointments}}
+                    <tr>
+                        <td> {{userName}}</td>
+                        <td> {{userEmail}}</td>
+                        <td> {{userPhone}}</td>
+                        <td>{{formatDate preferredDate}}</td>
+                    </tr>
+
+                    {{/each}}
+
+                    {{else}}
+                    <p>No appointments found for the selected doctor and date range.</p>
+                    {{/if}}
+                    </tbody>
+                    </table>
+                    </div>
+        </div> --}}
+   
+    </div>
+</body>
+
+</html>

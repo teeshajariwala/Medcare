@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>search</title>
+  {{> header}}
+</head>
+<style>
+  body {
+
+    display: flex;
+
+    flex-direction: column;
+    min-height: 100vh;
+
+  }
+
+  .sec-search {
+    background-color: #f5f8fa;
+  }
+
+  .main-search-active .search-input {
+    padding: 300px 0 0;
+
+  }
+
+  .jackInTheBox {
+    animation-name: jackInTheBox;
+  }
+
+  .animated {
+    animation-duration: 1s;
+    animation-fill-mode: both;
+  }
+
+  .form-search .search-input {
+    text-align: center;
+  }
+
+  .search-input input {
+    width: 40rem;
+    outline: none;
+    background-color: transparent;
+    border-color: #6e6e6e;
+    border-style: solid;
+    border-width: 0 0 2px;
+    color: #6e6e6e;
+    display: inline-block;
+    font-size: 20px;
+    height: 50px;
+    line-height: 62px;
+    font-family: sans-serif;
+    letter-spacing: 2px;
+    margin-bottom: 66px;
+  }
+
+  .search-input button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: -27px;
+
+  }
+
+  .search-input {
+    text-align: center;
+    padding: 150px 0 0;
+  }
+
+
+    {
+      {
+      !-- for not found message --
+    }
+  }
+
+  .nrf {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .nrf p {
+    font-size: 18px;
+    color: black;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+
+  /* Style for the search results section */
+  #search-results {
+    display: flex;
+    justify-content: center;
+
+  }
+
+  .img-contain {
+    padding: 10px;
+  }
+
+  .img-card {
+    padding: 10px;
+    margin: 15px;
+    border: 2px solid #cdd0ce;
+
+      {
+        {
+        !-- box-shadow: 6px 6px 20px #6e716f;
+        border-radius: 20px;
+        --
+      }
+    }
+
+  }
+
+  .caption {
+    text-align: center;
+  }
+
+  .butn {
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-top: 10px;
+    text-decoration: none;
+  }
+
+  .card {
+    box-shadow: 6px 6px 20px #6e716f;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+    border-radius: 0px;
+    
+    margin: 20px;
+    /* max-width: 300px; */
+    text-align: center;
+  }
+
+  .doctor-list {
+    padding-top: 2rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .each-doctor {
+    border-radius: 0px;
+    padding: 20px;
+    margin: 20px;
+    /* max-width: 300px; */
+    text-align: center;
+  }
+  .card-list{
+        padding-top: 2rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .img-card img{
+    width: 100%;
+    object-fit: cover;
+  }
+  .inactive-doctor {
+    display: none;
+  
+}
+
+.inactive-text {
+  color: gray; /* Set the color to your preference */
+  /* Add any other styling for the inactive text */
+}
+</style>
+</head>
+
+<body>
+
+
+  {{> navbar}}
+  <!-- searchbox -->
+  <section class="sec-search">
+    <div class="search-input">
+      <div class="header-search form-search">
+        <form action="/search" method="post" class="jackInTheBox animated header-serch-box">
+          <input type="text" name="search" placeholder="Search.." id="searchInput" class="search-style">
+          <input type="hidden" name="searched" value="{{searched}}">
+          <button type="submit" name="submit">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search"
+              viewBox="0 0 16 16">
+              <path
+                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+            </svg>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!--  display search results -->
+
+  <section id="search-results" class="sec-search">
+<div class="card-list ">
+    {{#if doctors}}
+    {{#each doctors}}
+    <div class="{{#unless active}}inactive-doctor{{/unless}}">
+    <div class="card res-contain " style="width: 18rem;" >
+      <div class="img-card">
+        <img src="/Images/{{image}}" class="" alt="...">
+      </div>
+      <div class=" caption">
+        <h5 class="text-center">Dr.{{name}}</h5>
+        <p class="text-center">Specialization: {{specialization}}</p>
+        {{!-- <a href="/doctor-details/{{this._id}}" class="butn text-center">View Details</a> --}}
+         {{#if active}}
+            <a class="butn text-center" href="/doctor-details/{{this._id}}">View Details</a>
+          {{else}}
+            <span class="butn text-center">Not available</span>
+          {{/if}}
+      </div>
+    </div>
+    </div>
+    {{/each}}
+    {{else}}
+
+    {{#if searched}}
+    <div class="nrf">
+      <p class="">No results found.</p>
+    </div>
+    {{/if}}
+    {{/if}}
+    </div>
+  </section>
+
+  {{!-- <section>
+    <div class="row">
+      <div class="doctor-list">
+        {{#each doctors}}
+        <div class="each-doctor">
+          <div class="card res-contain " style="width: 18rem;">
+            <div class="img-card">
+              <img src="/Images/{{image}}" class="card-img-top" alt="...">
+            </div>
+            <div class=" caption">
+              <h5 class="text-center">Dr.{{name}}</h5>
+              <p class="text-center">Specialization: {{specialization}}</p>
+              <a href="/doctor-details/{{this._id}}" class="butn text-center">View Details</a>
+            </div>
+          </div>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+  </section> --}}
+
+
+
+
+  <!-- footer -->
+  {{> footer}}
+</body>
+
+</html>

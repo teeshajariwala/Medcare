@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+{{> header}}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        margin: 0;
+        padding: 0;
+    }
+
+    section {
+        background-color: #f5f8fa;
+        padding-top: 40px;
+        padding-bottom: 30px;
+    }
+
+    .info {
+        margin-top: 50px;
+    }
+
+    .profile-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 30px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+        text-align: center;
+        height: auto;
+        /* Adjust the height as needed */
+    }
+
+    .profile-header {
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        margin: 10px 0;
+        color: #333;
+    }
+
+    .profile-img {
+        width: 90px;
+        /* Set your desired width */
+        height: 90px;
+        /* Set your desired height */
+        border-radius: 50%;
+        display: block;
+        margin: 0 auto;
+        /* Center the image */
+        border: 1px solid #dcdcdc;
+    }
+
+
+    .profile-info {
+        text-align: center;
+    }
+
+    .profile-info p {
+        margin: 10px 0;
+        color: #555;
+    }
+
+
+
+    button.logout:hover {
+        background-color: #c0392b;
+    }
+
+    @media screen and (max-width: 768px) {
+        .profile-container {
+            padding: 10px;
+        }
+
+        .profile-info {
+            padding-left: 0;
+        }
+    }
+
+    .butn {
+        margin-top: 15px;
+        padding: 10px 10px;
+        margin-bottom: 28px;
+    }
+
+    .butn a {
+        background-color: #B4D4FF;
+        color: black;
+        padding: 10px;
+        text-decoration: none;
+        margin: 10px 10px;
+
+    }
+
+
+    .my-booking-content,
+    .setting-content {
+        display: none;
+    }
+
+    .my-booking .my-booking-content,
+    .setting .setting-content {
+        display: block;
+    }
+
+    .my-booking {
+        background-color: #B4D4FF;
+        border: 1px solid #ffffff;
+        border-radius: 5px;
+    }
+
+    .setting {
+        background-color: #ffffff;
+        /* Default background color for Setting */
+        border: 1px solid #B4D4FF;
+        /* Default border color for Setting */
+        border-radius: 5px;
+    }
+
+
+    .logout {
+        background-color: #000;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        width: 100%;
+        margin-bottom: 1rem;
+        margin-top: 3.5rem;
+        display: block;
+    }
+
+    .del {
+        background-color: #e74c3c;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        width: 100%;
+    }
+
+    .appointment-container {
+        max-width: 600px;
+        /* Adjust the maximum width as needed */
+        margin: 0 auto;
+        margin-top: 20px;
+        /* Add margin between the table and the content above it */
+    }
+
+    .appointment-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 28px 17px
+    }
+
+    .appointment-table th,
+    .appointment-table td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+
+    .appointment-table th {
+        background-color: #f2f2f2;
+    }
+
+    .mybook-con {
+        margin: 10px;
+    }
+
+    .mybook-con h4 {
+        font-size: 1.5rem;
+        margin: 24px 17px;
+    }
+
+    .login-form {
+        margin: 20px;
+        /* Add margin to separate the form from its container */
+        padding-right: 10rem;
+        border-radius: 8px;
+        text-align: center;
+
+        width: 100%;
+    }
+
+
+
+    .login-form h2 {
+        margin-bottom: 20px;
+    }
+
+
+    .input-group {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .input-group .edit-icon {
+        display: none;
+        position: absolute;
+        left: 95%;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 16px;
+        color: #6e6e6e;
+        cursor: pointer;
+    }
+
+    .input-group:hover .edit-icon {
+        display: inline-block;
+    }
+
+
+
+    .input-group i {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 18px;
+        color: #6e6e6e;
+        z-index: 1;
+        /* Add a higher z-index to place icons above input fields */
+    }
+
+    .input-field {
+        width: calc(100% - 3px);
+        /* Adjusted width to accommodate the icon */
+        padding: 10px 10px 10px 37px;
+        /* Adjusted padding for proper spacing */
+        border: none;
+        border-bottom: 2px solid #6e6e6e;
+        outline: none;
+        font-size: 16px;
+        border-radius: 0;
+        background-color: #f5f8fa
+    }
+
+
+    .login-btn {
+        background-color: #B4D4FF;
+        color: #101511;
+        padding: 14px 38px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        width: 100%;
+    }
+
+    .setting-content h3 {
+        margin-left: 30px;
+    }
+
+    .profile-set {
+        padding: 10px;
+    }
+
+    .profile-header h2 {
+        margin-top: 1rem;
+    }
+
+        {
+            {
+            !-- .cancel-appointment-btn {
+                background-color: #000;
+                width: 100%;
+                color: white;
+                padding: 5px;
+
+            }
+
+            .cancel-appointment-btn:hover {
+                background-color: #c0392b;
+                border: #c0392b;
+            }
+
+            --
+        }
+    }
+
+    .customSucess {
+        display: none;
+        color: #155724;
+        /* Text color for your success message */
+        background-color: #d4edda;
+        /* Background color for your success message */
+        border-color: #c3e6cb;
+        /* Border color for your success message */
+        padding: 15px;
+        /* Adjust padding according to your design */
+        border-radius: 5px;
+        /* Bootstrap's alert-danger border color */
+        position: relative;
+        height: 3.2rem;
+        width: calc(80% - 3px);
+        text-align: center;
+    }
+
+    .customSucess hr {
+        border-top-color: #b1dfbb;
+    }
+
+    .customSucess a {
+        color: #0c6624;
+    }
+
+    .cancel {
+        background-color: #e8e8e8;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 10px;
+    }
+</style>
+
+<body>
+    <!-- navbar -->
+
+    {{> navbar}}
+
+    <section class="">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5   profile-set ">
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <form action="/update-profile-picture" method="POST" enctype="multipart/form-data">
+                                {{!-- <label for="profilePicture" class="profile-img-container">
+                                    <img src="{{ user.profilePicture }}" alt="Profile Image" class="profile-img"
+                                        id="profileImg">
+                                    <input type="file" name="profilePicture" id="profilePicture" accept="image/*"
+                                        style="display: none;" onchange="submitForm()">
+                                </label> --}}
+                                <label for="profilePicture" class="profile-img-container">
+                                    {{#if user}}
+                                    {{!-- <img src="{{ user.profilePicture }}" alt="Profile Image" class="profile-img"
+                                        id="profileImg">
+                                    {{else}} --}}
+                                    <img src="{{ defaultProfileImage }}" alt="Default Profile Image" class="profile-img"
+                                        id="profileImg">
+                                    {{/if}}
+                                    <input type="file" name="profilePicture" id="profilePicture" accept="image/*"
+                                        style="display: none;" onchange="submitForm()">
+                                </label>
+                            </form>
+                            <h2 id="profileName">{{ user.name }}</h2>
+                        </div>
+                        <div class="profile-info">
+                            <p><strong>Email:</strong><span id="profileEmail"> {{ user.email }}</span></p>
+                            <!-- Additional user information as needed -->
+                        </div>
+                        <form method="POST">
+                            <a href="/logout" class="logout">Logout</a>
+                        </form>
+                        {{!-- <form method="POST" action="/logout">
+                            <button type="submit" class="logout">Logout</button>
+                        </form> --}}
+                        <form method="POST" action="/del" id="deleteForm">
+                            <button type="button" class="del" onclick="confirmDelete()">Delete Account</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-xl-7 col-lg-7  book-setting">
+                    {{!-- {{#if successMessage}}
+                    <div class="alert alert-success" role="alert">
+                        {{successMessage}}
+                    </div>
+                    {{/if}}
+
+                    {{#if errorMessage}}
+                    <div class="alert alert-danger" role="alert">
+                        {{errorMessage}}
+                    </div>
+                    {{/if}} --}}
+                    <div class="butn">
+                        <a href="#" id="myBookingLink" onclick="toggleView('myBooking')" class="my-booking">My
+                            booking</a>
+                        <a href="#" id="settingLink" onclick="toggleView('setting')" class="setting">Setting</a>
+                    </div>
+                    <div class="my-booking-content">
+                        <div class="mybook-con">
+                            <h4>Appointments</h4>
+                            <div id="alertDiv" class="alert" role="alert" style="display: none;"></div>
+
+                            {{#if userAppointments.length}}
+                            <table class="appointment-table">
+                                <thead>
+                                    <tr style="margin-left:2rem;">
+                                        <th>Doctor</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Action</th>
+                                        <th>Notice</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    {{#each userAppointments}}
+                                    <tr>
+                                        <td>{{doctorId.name}}</td>
+                                        <td>{{formatDate preferredDate}}</td>
+                                        <td>{{preferredTime}}</td>
+                                        <td>
+                                            {{!-- <button onclick="cancelAppointment('{{this._id}}', this)" {{#if
+                                                canceled}}disabled{{/if}}>Cancel</button> --}}
+                                            {{#if canceled}}
+                                            <button disabled class="cancel">Cancel</button>
+                                            {{else if canceledByUser}}
+                                            <button disabled class="cancel">Cancel</button>
+                                            {{else if completed}}
+                                            <button disabled class="cancel">Cancel</button>
+                                            {{else if (isPastDate preferredDate)}}
+                                            <button disabled class="cancel">Cancel</button>
+                                            {{else}}
+                                            <button onclick="cancelAppointment('{{this._id}}', this)"
+                                                class="cancel">Cancel</button>
+                                            {{/if}}
+                                        </td>
+                                        <td>
+                                            {{#if canceled}}
+                                            <span class="canceled-notice" style="color: #e74c3c;">Canceled by
+                                                Doctor</span>
+                                            {{else if canceledByUser}}
+                                            <span class="canceled-notice" style="color: #e74c3c;">Canceled by
+                                                user</span>
+                                            {{else if completed}}
+                                            <span class="completed-icon">✔</span>
+                                            {{else if (isPastDate preferredDate)}}
+                                            <span class="completed-icon">✘</span>
+
+                                            {{else}}
+                                            <span>-</span>
+                                            {{/if}}
+
+
+                                        </td>
+                                    </tr>
+                                    {{/each}}
+                                </tbody>
+                            </table>
+                            {{else}}
+                            <p>No appointments yet.</p>
+                            {{/if}}
+                        </div>
+                    </div>
+                    <div class="setting-content">
+
+                        <h3 class=""> Profile Settings</h3>
+
+                        <div class="setting-frm">
+                            <div id="successMessage" class="customSucess" style="display: none;"></div>
+                            <form class="login-form" method="post" action="/update-profile" id="profileForm">
+                                <div class="input-group">
+                                    <input type="text" id="name" value="{{user.name}}" name="name"
+                                        class="input-field" style="text-transform:capitalize;" required>
+                                    <i class="edit-icon fas fa-pen" onclick="enableEditMode('name')"></i>
+                                </div>
+
+
+                                <div class="input-group">
+                                    <input type="email" id="email" value="{{user.email}}" name="email"
+                                        class="input-field" required>
+                                    <i class="edit-icon fas fa-pen" onclick="enableEditMode('email')"></i>
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" name="age" id="Age"
+                                        value="{{user.age}}" class="input-field" required>
+                                    <i class="edit-icon fas fa-pen" onclick="enableEditMode('age')"></i>
+                                </div>
+
+                                <div class="input-group">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" id="no"
+                                        value="{{user.number}}" name="no" class="input-field" required>
+                                    <i class="edit-icon fas fa-pen" onclick="enableEditMode('phone')"></i>
+                                </div>
+                                <div class="login-singup">
+                                    <button type="button" onclick="updateProfile()" class="login-btn">Update
+                                        Profile</button>
+                                </div>
+                            </form>
+
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{> footer}}
+</body>
+
+
+<script>
+
+
+    function cancelAppointment(appointmentId, button) {
+        fetch('/cancel-Appointment', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ appointmentId })
+        })
+            .then(response => response.json()) // Parse response JSON
+            .then(data => {
+                if (data.message === 'Appointment canceled successfully') {
+                    showAlert('success', 'Appointment canceled successfully');
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1000);
+
+                } else {
+                    // Failed cancellation
+                    throw new Error('Failed to cancel appointment');
+                }
+            })
+            .catch(error => {
+                console.error('Error canceling appointment:', error);
+                showAlert('danger', 'Error canceling appointment'); // Show error alert
+            });
+    }
+
+    function showAlert(type, message) {
+        const alertDiv = document.getElementById('alertDiv');
+        alertDiv.textContent = message;
+        alertDiv.className = 'alert alert-' + type;
+        alertDiv.style.display = 'block';
+    }
+
+
+
+    // Helper function to check if the date is in the future
+    function isFutureDate(dateString) {
+        const currentDate = new Date();
+        const appointmentDate = new Date(dateString);
+        return appointmentDate > currentDate;
+    }
+
+    function isPastDate(dateString) {
+        const currentDate = new Date();
+        const appointmentDate = new Date(dateString);
+        return appointmentDate < currentDate;
+    }
+
+
+    function submitForm() {
+        var fileInput = document.getElementById('profilePicture');
+        var form = fileInput.closest('form');
+        form.submit();
+    }
+
+
+    // Set My Booking as default
+    document.addEventListener('DOMContentLoaded', function () {
+        toggleView('myBooking');
+    });
+
+    function submitForm() {
+        var fileInput = document.getElementById('profilePicture');
+        var form = fileInput.closest('form');
+        form.submit();
+    }
+
+
+    function toggleView(view) {
+        var myBookingLink = document.getElementById('myBookingLink');
+        var settingLink = document.getElementById('settingLink');
+        var myBookingContent = document.querySelector('.my-booking-content');
+        var settingContent = document.querySelector('.setting-content');
+
+        if (view === 'myBooking') {
+            myBookingLink.classList.add('active');
+            settingLink.classList.remove('active');
+            myBookingContent.style.display = 'block';
+            settingContent.style.display = 'none';
+        } else if (view === 'setting') {
+            myBookingLink.classList.remove('active');
+            settingLink.classList.add('active');
+            myBookingContent.style.display = 'none';
+            settingContent.style.display = 'block';
+        }
+
+        // Set background colors and borders based on the active class
+        myBookingLink.style.backgroundColor = myBookingLink.classList.contains('active') ? '#B4D4FF' : '#ffffff';
+        myBookingLink.style.border = myBookingLink.classList.contains('active') ? '1px solid #ffffff' : '1px solid #B4D4FF';
+
+        settingLink.style.backgroundColor = settingLink.classList.contains('active') ? '#B4D4FF' : '#ffffff';
+        settingLink.style.border = settingLink.classList.contains('active') ? '1px solid #ffffff' : '1px solid #B4D4FF';
+    }
+
+
+
+
+    function updateProfile() {
+        // Validate input fields before submitting the form
+        if (!validateProfileForm()) {
+            // If validation fails, return without making the AJAX request
+            return;
+        }
+
+        var form = document.getElementById('profileForm');
+        var formData = new FormData(form);
+
+        // Manually add required fields to formData
+        formData.set('name', document.getElementById('name').value);
+        formData.set('email', document.getElementById('email').value);
+        formData.set('age', document.getElementById('Age').value);
+        formData.set('no', document.getElementById('no').value);
+
+        // Convert FormData to JSON
+        var serializedData = {};
+        formData.forEach(function (value, key) {
+            serializedData[key] = value;
+        });
+
+        // Make an AJAX request
+        fetch('/update-profile', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(serializedData),
+        })
+            .then(response => response.json())
+            .then(data => {
+                // Handle the response data
+                if (data.success) {
+                    // Update the success message
+                    var successMessage = document.querySelector('.customSucess');
+                    if (successMessage) {
+                        successMessage.textContent = data.successMessage;
+                        successMessage.style.display = 'block';
+                    }
+
+                    // Update the displayed profile information dynamically
+                    var nameField = document.getElementById('name');
+                    var emailField = document.getElementById('email');
+                    var ageField = document.getElementById('Age');
+                    var phoneNumberField = document.getElementById('no');
+
+                    var profileName = document.getElementById('profileName'); // Updated this line
+                    var profileEmail = document.querySelector('.profile-info p');
+
+                    if (nameField) {
+                        nameField.value = data.profile.name;
+                        if (profileName) profileName.textContent = data.profile.name;
+                    }
+
+                    if (emailField) {
+                        emailField.value = data.profile.email;
+                        if (profileEmail) profileEmail.textContent = 'Email: ' + data.profile.email;
+                    }
+                    if (ageField) ageField.value = data.profile.age;
+                    if (phoneNumberField) phoneNumberField.value = data.profile.number;
+
+                    // Optionally, toggle to the 'setting' view after updating the profile
+                    toggleView('setting');
+                } else {
+                    // Handle errors if needed
+                    console.error('Profile update failed:', data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Profile update failed:', error);
+            });
+    }
+
+    function validateProfileForm() {
+        var nameField = document.getElementById('name');
+        var emailField = document.getElementById('email');
+        var ageField = document.getElementById('Age');
+        var phoneNumberField = document.getElementById('no');
+
+        // Example validation (you can customize based on your requirements)
+        if (!nameField.value.trim()) {
+            alert('Please enter a name.');
+            return false;
+        }
+        if (!emailField.value.trim()) {
+            alert('Please enter email.');
+            return false;
+        }
+        if (!ageField.value.trim()) {
+            alert('Please enter age.');
+            return false;
+        }
+        if (!phoneNumberField.value.trim()) {
+            alert('Please enter phone number.');
+            return false;
+        }
+
+        return true; // All validations passed
+    }
+
+    function enableEditMode(inputId) {
+        var inputField = document.getElementById(inputId);
+        inputField.readOnly = false;
+        inputField.focus();
+    }
+
+
+
+
+
+    function confirmDelete() {
+        // Display a confirmation dialog
+        const confirmed = confirm('Are you sure you want to delete your account?');
+
+        if (confirmed) {
+            // If the user confirms, submit the form
+            document.getElementById('deleteForm').submit();
+        } else {
+            // If the user cancels, do nothing
+        }
+    }
+
+
+    function formatDate(dateString) {
+        const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+        const formattedDate = new Date(dateString).toLocaleDateString(undefined, options);
+        return formattedDate;
+    }
+
+
+
+
+
+</script>
+
+</html>

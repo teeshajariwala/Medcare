@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            text-decoration: none;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        html {
+            font-size: 100%;
+        }
+
+        /* body {
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        } */
+
+        #upload-container {
+            width: 50%;
+            text-align: center;
+            background-color: #f4f4f4;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            padding: 94px;
+            margin: 90px auto;
+        }
+        .frm {
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    text-align: center;
+    max-width: 100%;
+}
+        #upload-container h2 {
+            margin-bottom: 20px;
+        }
+
+        #upload-container form {
+            display: flex;
+            flex-direction: column;
+           
+        }
+
+        .form-input {
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+
+        #choose {
+            padding: 15px;
+            background-color: #d1cccc;;
+            color: black;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 14px;
+        }
+
+        #choose:hover {
+            background-color:#f4f4f4;
+        }
+
+        #upload-container form input[type="submit"] {
+            background-color:black;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+  
+        #upload-container form input[type="submit"]:hover {
+            background-color:black;
+        }
+        
+  .input-field {
+    width: calc(100% - 3px);
+    padding: 25px 10px 10px 1px;
+    border: none;
+    border-bottom: 2px solid #6e6e6e;
+    outline: none;
+    font-size: 16px;
+    border-radius: 0;
+  }
+  
+  .navbar {
+            background-color:black;
+            overflow: hidden;
+        }
+
+        .navbar a {
+            float: left;
+            font-size: 16px;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+
+        .navbar a:hover {
+            background-color: #e8e8e8;
+            color: black;
+        }
+         .gen {
+        padding: 10px;
+        outline: none;
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+        width: calc(100% - 3px);
+    }
+   
+    .tit-gen {
+        text-align: left;  /* Added this line to align the label to the left */
+        margin:  5px 0px;
+    }
+    </style>
+<body>
+    {{>adminnavbar}}
+{{!-- <div class="navbar">
+        <a href="">Upload doctor</a>
+        <a href="">Dashboard</a>
+    </div> --}}
+   <section id="upload-container">
+ 
+    <form action="/docregi" method="post" class="frm" >
+    <div class="title">
+    <h2>Doctors</h2>
+ </div>   
+        <input type="text" name="name" id="productname" placeholder="enter name" class="input-field" required>
+        <input type="email" name="email" id="author" placeholder="enter email" class="input-field" required>
+        <input type="text" name="phone" id="phone" placeholder="enter phone number"class="input-field"  required>
+        <input type="text" name="age" id="age" placeholder="enter your age"class="input-field"  required>
+        <input type="text" name="specialization" id="specialization" placeholder="enter your specialization"class="input-field"  required>
+        <input type="number" name="yojoin" id="yojoin" placeholder="enter you year of joining"class="input-field"  required>
+        <input type="text" name="qualification" id="qualification" placeholder="Enter qualification degree" class="input-field qual-year" required>
+        <input type="number" name="qualification_starty" id="qualification_starty" placeholder="Enter qualification starting year " class="input-field qual-year" required>
+        <input type="number" name="qualification_endy" id="qualification_endy" placeholder="Enter qualification ending year " class="input-field qual-year" required>
+        <input type="text" name="experience" id="experience" placeholder="Enter years of experience" class="input-field" required>
+
+         <label for="gender" class="tit-gen">Gender:</label>
+            <select name="gender" id="gender" class="input-field gen" required>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+            <input type="file" name="image" class="form-input"/>
+            <input type="password" name="password" class="form-input" placeholder="Enter password" />
+                    <input type="password" name="cpassword" class="form-input" placeholder="Confirm password" />
+        <input type="submit" value="submit" name="submit">
+    </form>
+   </section>
+</body>
+</html>
